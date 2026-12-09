@@ -1,9 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= title %> | Extreme Survivors</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
+
+<!-- includes the head partial and passes the page title to it -->
+<%- include("partials/head", { title: title }) %>
+
+    <body>
+
+        <!-- includes the navigation partial -->
+        <%- include("partials/nav") %>
+
+            <!-- contains the main content of the homepage -->
+            <main>
+
+                <!-- introduces the website and explains its purpose -->
+                <section class="introduction">
+
+                    <h2>Animals at the Limits of Life</h2>
+
+                    <p>
+                        Explore ten remarkable animals and discover the unique adaptations
+                        that allow them to survive in some of the harshest environments
+                        on our planet.
+                    </p>
+
+                </section>
+
+                <!-- contains the animal carousel -->
+                <section class="animal-carousel">
+
+                    <!-- displays the current carousel slide -->
+                    <div class="carousel-viewport">
+
+                        <!-- contains all five carousel slides -->
+                        <div class="carousel-track">
+
+                            <!-- calculates the number of slides needed -->
+                            <% var slideCount=Math.ceil(animals.length / 2); %>
+
+                                <!-- creates a new slide for every two animals -->
+                                <% for (var i=0; i < animals.length; i +=2) { %>
+
+                                    <div class="carousel-slide">
+
+                                        <!-- displays the animal cards for the current slide -->
+                                        <section class="animal-grid">
+
+                                            <!-- displays up to two animals on this slide -->
+                                            <% for (var j=i; j < i + 2 && j < animals.length; j++) { %>
+
+                                                <!-- contains all the information for one individual animal -->
+                                                <article class="animal-card">
+
+                                                    <!-- displays the animal photograph -->
+                                                    <div class="animal-image">
+
+                                                        <img src="<%= animals[j].image %>" alt="<%= animals[j].name %>">
+
+                                                    </div>
+
+                                                    <!-- contains the animal name and descriptive information -->
+                                                    <div class="animal-information">
+
+                                                        <!-- displays the common name of the animal -->
+                                                        <h3>
+                                                            <%= animals[j].name %>
+                                                        </h3>
+
+                                                        <!-- displays the scientific name in italics -->
+                                                        <p class="scientific-name">
+                                                            <em>
+                                                                <%= animals[j].scientificName %>
+                                                            </em>
+                                                        </p>
+
+                                                        <!-- displays the type of animal -->
+                                                        <p class="animal-type">
+                                                            <%= animals[j].animalType %>
+                                                        </p>
+
+                                                        <!-- displays a short introduction to the animal -->
+                                                        <p class="short-description">
+                                                            <%= animals[j].description %>
+                                                        </p>
+
+                                                        <!-- button allows visitors to reveal additional animal information -->
+                                                        <button class="expand-button" type="button"
+                                                            aria-expanded="false">
+                                                            Explore animal
+                                                        </button>
+
+                                                        <!-- contains additional information that is hidden initially -->
+                                                        <div class="animal-details" hidden>
+
+                                                            <!-- displays the environment where the animal lives -->
+                                                            <p>
+                                                                <strong>Habitat:</strong>
+                                                                <%= animals[j].habitat %>
+                                                            </p>
+
+                                                            <!-- explains how the animal survives in its environment -->
+                                                            <p>
+                                                                <strong>Survival method:</strong>
+                                                                <%= animals[j].survivalMethod %>
+                                                            </p>
+
+                                                            <!-- provides the full description of the animal -->
+                                                            <p>
+                                                                <strong>About:</strong>
+                                                                <%= animals[j].description %>
+                                                            </p>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </article>
+
+                                                <% } %>
+
+                                        </section>
+
+                                    </div>
+
+                                    <% } %>
+
+                        </div>
+
+                    </div>
+
+                    <!-- contains the carousel navigation controls -->
+                    <div class="carousel-navigation">
+
+                        <!-- moves to the previous slide -->
+                        <button class="carousel-arrow" id="previous-slide" type="button" aria-label="Previous slide">
+                            &#10094;
+                        </button>
+
+                        <!-- displays one navigation dot for each slide -->
+                        <div class="carousel-dots">
+
+                            <% for (var i=0; i < slideCount; i++) { %>
+
+                                <button class="carousel-dot" type="button" data-slide="<%= i %>"
+                                    aria-label="Go to slide <%= i + 1 %>"
+                                    aria-current="<%= i === 0 ? 'true' : 'false' %>">
+                                </button>
+
+                                <% } %>
+
+                        </div>
+
+                        <!-- moves to the next slide -->
+                        <button class="carousel-arrow" id="next-slide" type="button" aria-label="Next slide">
+                            &#10095;
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+            <!-- includes the website footer -->
+            <%- include("partials/footer") %>
+
+                <!-- loads the javascript file used for the carousel and expand buttons -->
+                <script src="/js/script.js"></script>
+
+    </body>
+
+</html>

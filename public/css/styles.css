@@ -1,0 +1,350 @@
+/* sets the default styling for the entire website */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* sets the main colours and font used throughout the website */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #071b22;
+    color: #e8f1f2;
+    line-height: 1.6;
+}
+
+/* controls the main content area of the homepage */
+main {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* styles the website introduction section */
+.introduction {
+    text-align: center;
+    max-width: 800px;
+    margin: 20px auto 50px;
+}
+
+/* styles the main introduction heading */
+.introduction h2 {
+    color: #65d6c4;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+/* styles the introduction paragraph */
+.introduction p {
+    color: #b7c9cd;
+    font-size: 17px;
+}
+
+/* contains the complete animal carousel */
+.animal-carousel {
+    width: 100%;
+}
+
+/* hides the slides that are not currently being displayed */
+.carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* places the slides next to each other */
+.carousel-track {
+    display: flex;
+    transition: transform 0.45s ease;
+}
+
+/* makes each slide fill the carousel width */
+.carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+}
+
+/* creates a two-column grid for the animal cards */
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+/* styles each individual animal card */
+.animal-card {
+    display: flex;
+    flex-direction: row;
+    background-color: #102b34;
+    border: 1px solid #24434b;
+    border-radius: 14px;
+    overflow: hidden;
+    min-height: 300px;
+    align-self: start;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* adds a subtle effect when the visitor moves over a card */
+.animal-card:hover {
+    transform: translateY(-4px);
+    border-color: #65d6c4;
+}
+
+/* controls the image container inside each animal card */
+.animal-image {
+    width: 45%;
+    min-width: 45%;
+    height: 300px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #071b22;
+}
+
+/* controls the animal photograph */
+.animal-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* keeps the pompeii worm photograph fully visible */
+.animal-image img[src*="pompeii-worm"] {
+    object-fit: contain;
+    object-position: center;
+}
+
+/* keeps the antarctic icefish photograph fully visible */
+.animal-image img[src*="antarctic-icefish"] {
+    object-fit: contain;
+    object-position: center;
+}
+
+/* keeps the saharan silver ant photograph fully visible */
+.animal-image img[src*="saharan-silver-ant"] {
+    object-fit: contain;
+    object-position: center;
+}
+
+/* keeps the naked mole-rat photograph fully visible */
+.animal-image img[src*="naked-mole-rat"] {
+    object-fit: contain;
+    object-position: center;
+}
+
+/* keeps the weddell seal photograph fully visible */
+.animal-image img[src*="weddell-seal"] {
+    object-fit: contain;
+    object-position: center;
+}
+
+/* controls the information displayed beside the image */
+.animal-information {
+    width: 55%;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* styles the common name of each animal */
+.animal-information h3 {
+    color: #65d6c4;
+    font-size: 23px;
+    margin-bottom: 3px;
+}
+
+/* styles the scientific name */
+.scientific-name {
+    color: #a9c1c5;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* styles the animal type */
+.animal-type {
+    display: inline-block;
+    color: #65d6c4;
+    background-color: #1b4248;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* styles the short description of each animal */
+.short-description {
+    color: #d0dddf;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* styles the expand and collapse button */
+.expand-button {
+    background-color: #65d6c4;
+    color: #071b22;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: auto;
+    transition: background-color 0.3s ease;
+}
+
+/* changes the button colour when the visitor moves over it */
+.expand-button:hover {
+    background-color: #8ce8d9;
+}
+
+/* styles the additional information revealed when a card expands */
+.animal-details {
+    width: 100%;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #31515a;
+}
+
+/* adds spacing between the additional information paragraphs */
+.animal-details p {
+    color: #c4d5d8;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* highlights the labels in the additional information */
+.animal-details strong {
+    color: #65d6c4;
+}
+
+/* ensures hidden animal details remain hidden */
+.animal-details[hidden] {
+    display: none;
+}
+
+/* contains the arrows and navigation dots */
+.carousel-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 35px auto 10px;
+}
+
+/* styles the previous and next buttons */
+.carousel-arrow {
+    background: none;
+    border: none;
+    color: #e8f1f2;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s ease;
+}
+
+/* changes the arrow colour when hovered over */
+.carousel-arrow:hover:not(:disabled) {
+    color: #65d6c4;
+}
+
+/* styles arrows when they cannot be used */
+.carousel-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* places the navigation dots in a row */
+.carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* styles each navigation dot */
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #526b75;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* highlights the currently selected navigation dot */
+.carousel-dot.active {
+    background-color: #b68cff;
+    border-color: #b68cff;
+}
+
+/* adjusts the animal cards for smaller screens */
+@media (max-width: 1000px) {
+
+    /* changes the animal collection to a single column */
+    .animal-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* adjusts the layout for mobile devices */
+@media (max-width: 600px) {
+
+    /* reduces the width of the main content */
+    main {
+        width: 94%;
+        padding: 25px 0;
+    }
+
+    /* reduces the introduction heading size */
+    .introduction h2 {
+        font-size: 28px;
+    }
+
+    /* displays the image above the information on mobile */
+    .animal-card {
+        flex-direction: column;
+    }
+
+    /* makes the image fill the width of the card */
+    .animal-image {
+        width: 100%;
+        min-width: 100%;
+        height: 230px;
+    }
+
+    /* sets a consistent image height on mobile */
+    .animal-image img {
+        width: 100%;
+        height: 230px;
+    }
+
+    /* makes the information fill the width of the card */
+    .animal-information {
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* reduces the animal name size on mobile */
+    .animal-information h3 {
+        font-size: 21px;
+    }
+
+    /* reduces the spacing around the carousel navigation */
+    .carousel-navigation {
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    /* reduces the spacing between navigation dots */
+    .carousel-dots {
+        gap: 9px;
+    }
+
+}
