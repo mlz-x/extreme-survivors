@@ -25,6 +25,22 @@ app.use("/vendor/chart.js",
     express.static("node_modules/chart.js/dist"));
 
 
+// returns a friendly message when validation fails
+function getValidationMessage(error) {
+
+    if (error.name === "ValidationError") {
+
+        const firstError = Object.values(error.errors)[0];
+
+        return firstError.message;
+
+    }
+
+    return "Something went wrong. Please check your information and try again.";
+
+}
+
+
 // displays the statistics page
 app.get("/stats", (req, res) => {
 
@@ -118,15 +134,25 @@ app.get("/", async (req, res) => {
         // retrieves all animal records from mongodb
         const animals = await Animal.find();
 
-        // loads the homepage and passes the page title and animal records to ejs
+        // stores the available success messages
+        const successMessages = {
+            created: "Animal successfully added!",
+            updated: "Animal successfully updated!",
+            deleted: "Animal successfully deleted!"
+        };
+
+        // gets the appropriate success message
+        const successMessage = successMessages[req.query.success] || null;
+
+        // loads the homepage and passes the animal records and message to ejs
         res.render("index", {
             title: "Home",
-            animals: animals
+            animals: animals,
+            successMessage: successMessage
         });
 
     } catch (error) {
 
-        // displays an error if the animals cannot be retrieved
         console.log("Error retrieving animals:", error);
 
         res.status(500).send("Error loading animals");
@@ -140,7 +166,9 @@ app.get("/", async (req, res) => {
 app.get("/create", (req, res) => {
 
     res.render("create", {
-        title: "Add Animal"
+        title: "Add Animal",
+        animal: {},
+        errorMessage: null
     });
 
 });
@@ -167,14 +195,21 @@ app.post("/create", async (req, res) => {
         // saves the animal to mongodb
         await animal.save();
 
-        // returns to the homepage
-        res.redirect("/");
+        // returns to the homepage with a success message
+        res.redirect("/?success=created");
 
     } catch (error) {
 
         console.log("Error creating animal:", error);
 
-        res.status(500).send("Error creating animal");
+        // displays the form again with the validation error
+        res.status(400).render("create", {
+
+            title: "Add Animal",
+            animal: req.body,
+            errorMessage: getValidationMessage(error)
+
+        });
 
     }
 
@@ -192,21 +227,28 @@ app.get("/animals/:id/edit", async (req, res) => {
         // checks whether the animal exists
         if (!animal) {
 
-            return res.status(404).send("Animal not found");
+            return res.status(404).render("404", {
+                title: "Page Not Found"
+            });
 
         }
 
         // displays the edit page and passes the animal details
         res.render("edit", {
+
             title: "Edit Animal",
-            animal: animal
+            animal: animal,
+            errorMessage: null
+
         });
 
     } catch (error) {
 
         console.log("Error loading edit page:", error);
 
-        res.status(500).send("Error loading edit page");
+        res.status(404).render("404", {
+            title: "Page Not Found"
+        });
 
     }
 
@@ -243,18 +285,44 @@ app.post("/animals/:id/edit", async (req, res) => {
         // checks whether the animal exists
         if (!animal) {
 
-            return res.status(404).send("Animal not found");
+            return res.status(404).render("404", {
+                title: "Page Not Found"
+            });
 
         }
 
-        // returns to the homepage after updating
-        res.redirect("/");
+        // returns to the homepage with a success message
+        res.redirect("/?success=updated");
 
     } catch (error) {
 
         console.log("Error updating animal:", error);
 
-        res.status(500).send("Error updating animal");
+        // retrieves the existing animal
+        const existingAnimal = await Animal.findById(req.params.id);
+
+        if (!existingAnimal) {
+
+            return res.status(404).render("404", {
+                title: "Page Not Found"
+            });
+
+        }
+
+        // keeps the submitted information in the form
+        const formAnimal = {
+            ...req.body,
+            _id: req.params.id
+        };
+
+        // displays the edit form again with the validation error
+        res.status(400).render("edit", {
+
+            title: "Edit Animal",
+            animal: formAnimal,
+            errorMessage: getValidationMessage(error)
+
+        });
 
     }
 
@@ -272,12 +340,14 @@ app.post("/animals/:id/delete", async (req, res) => {
         // checks whether the animal exists
         if (!animal) {
 
-            return res.status(404).send("Animal not found");
+            return res.status(404).render("404", {
+                title: "Page Not Found"
+            });
 
         }
 
-        // returns to the homepage after deleting
-        res.redirect("/");
+        // returns to the homepage with a success message
+        res.redirect("/?success=deleted");
 
     } catch (error) {
 
@@ -370,7 +440,6 @@ app.get("/api/animals/category-stats", async (req, res) => {
 
                     ],
 
-
                     // groups animals by habitat
                     habitatCounts: [
 
@@ -456,18 +525,26 @@ app.get("/api/animals/category-stats", async (req, res) => {
 });
 
 
+// displays the custom 404 page for any unrecognised URL
+app.use((req, res) => {
+
+    res.status(404).render("404", {
+        title: "Page Not Found"
+    });
+
+});
+
+
 // connects to the mongodb database
 mongoose.connect(process.env.MONGODB_URI)
 
     .then(() => {
 
-        // confirms that mongodb connected successfully
         console.log("MongoDB connected successfully!");
 
-        // starts the express server and listens for incoming requests
+        // starts the express server
         app.listen(PORT, "localhost", () => {
 
-            // displays the server address in the terminal
             console.log(`Server started on http://localhost:${PORT}`);
 
         });
@@ -476,7 +553,6 @@ mongoose.connect(process.env.MONGODB_URI)
 
     .catch((error) => {
 
-        // displays an error if the mongodb connection fails
         console.log("MongoDB connection error:", error);
 
     });

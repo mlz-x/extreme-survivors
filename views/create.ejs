@@ -16,32 +16,55 @@
 
                 <section class="animal-form">
 
-                    <form action="/create" method="POST">
+                    <% if (typeof errorMessage !=="undefined" && errorMessage) { %>
+                        <p class="form-error" role="alert">
+                            <%= errorMessage %>
+                        </p>
+                        <% } %>
 
-                        <label for="name">Animal Name</label>
-                        <input type="text" id="name" name="name" required>
+                            <form action="/create" method="POST">
 
-                        <label for="scientificName">Scientific Name</label>
-                        <input type="text" id="scientificName" name="scientificName" required>
+                                <label for="name">Animal Name</label>
+                                <input type="text" id="name" name="name"
+                                    value="<%= (typeof animal !== 'undefined' && animal.name) ? animal.name : '' %>"
+                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    maxlength="80" required>
 
-                        <label for="animalType">Animal Type</label>
-                        <input type="text" id="animalType" name="animalType" required>
+                                <label for="scientificName">Scientific Name</label>
+                                <input type="text" id="scientificName" name="scientificName"
+                                    value="<%= (typeof animal !== 'undefined' && animal.scientificName) ? animal.scientificName : '' %>"
+                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    maxlength="120" required>
 
-                        <label for="habitat">Habitat</label>
-                        <input type="text" id="habitat" name="habitat" required>
+                                <label for="animalType">Animal Type</label>
+                                <input type="text" id="animalType" name="animalType"
+                                    value="<%= (typeof animal !== 'undefined' && animal.animalType) ? animal.animalType : '' %>"
+                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    maxlength="50" required>
 
-                        <label for="survivalMethod">Survival Method</label>
-                        <textarea id="survivalMethod" name="survivalMethod" required></textarea>
+                                <label for="habitat">Habitat</label>
+                                <input type="text" id="habitat" name="habitat"
+                                    value="<%= (typeof animal !== 'undefined' && animal.habitat) ? animal.habitat : '' %>"
+                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    maxlength="100" required>
 
-                        <label for="description">Description</label>
-                        <textarea id="description" name="description" required></textarea>
+                                <label for="survivalMethod">Survival Method</label>
+                                <textarea id="survivalMethod" name="survivalMethod" minlength="10" maxlength="1000"
+                                    required><%= (typeof animal !== 'undefined' && animal.survivalMethod) ? animal.survivalMethod : '' %></textarea>
 
-                        <label for="image">Image URL</label>
-                        <input type="text" id="image" name="image" required>
+                                <label for="description">Description</label>
+                                <textarea id="description" name="description" minlength="10" maxlength="1500"
+                                    required><%= (typeof animal !== 'undefined' && animal.description) ? animal.description : '' %></textarea>
 
-                        <button type="submit">Add Animal</button>
+                                <label for="image">Image URL or Image Path</label>
+                                <input type="text" id="image" name="image"
+                                    value="<%= (typeof animal !== 'undefined' && animal.image) ? animal.image : '' %>"
+                                    maxlength="500" pattern="(https?://.+|/images/[^/\\]+)"
+                                    title="Enter an image URL or a local path such as /images/animal.jpg." required>
 
-                    </form>
+                                <button type="submit">Add Animal</button>
+
+                            </form>
 
                 </section>
 

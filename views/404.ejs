@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head", { title: title }) %>
+
+    <body>
+
+        <%- include("partials/nav") %>
+
+            <main>
+
+                <section class="error-page">
+
+                    <h1>ERROR 404</h1>
+
+                    <h2>We couldn't find the page you're looking for.</h2>
+
+                    <p>
+                        The page might have been moved, deleted or never existed.
+                    </p>
+
+                    <img src="/images/error.jpg" alt="A confused-looking animal" class="error-image">
+
+                    <a href="/" class="home-button">
+                        Return to Home
+                    </a>
+
+                </section>
+
+            </main>
+
+            <%- include("partials/footer") %>
+
+    </body>
+
+</html>

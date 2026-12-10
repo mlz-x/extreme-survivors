@@ -11,6 +11,11 @@ body {
     background-color: #071b22;
     color: #e8f1f2;
     line-height: 1.6;
+
+    /* keeps the footer at the bottom of short pages */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* controls the main content area of the homepage */
@@ -19,6 +24,9 @@ main {
     max-width: 1400px;
     margin: 0 auto;
     padding: 40px 0;
+
+    /* allows the main content to fill available space */
+    flex: 1;
 }
 
 /* styles the website introduction section */
@@ -335,6 +343,78 @@ main {
     background-color: #8ce8d9;
 }
 
+/* displays form validation errors */
+.form-error {
+    background-color: #3b2024;
+    color: #ffb8bd;
+    border: 1px solid #d96b75;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* styles the custom 404 error page */
+.error-page {
+    text-align: center;
+    max-width: 900px;
+    margin: 35px auto 50px;
+    padding: 20px;
+}
+
+/* styles the main error heading */
+.error-page h1 {
+    color: #65d6c4;
+    font-size: 65px;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+/* styles the error message */
+.error-page h2 {
+    color: #e8f1f2;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+/* styles the additional error information */
+.error-page p {
+    color: #b7c9cd;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+/* centres and reduces the animal photograph */
+.error-image {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #24434b;
+    border-radius: 18px;
+    margin: 0 auto 25px;
+}
+
+/* styles the return home button */
+.home-button {
+    display: inline-block;
+    background-color: #65d6c4;
+    color: #071b22;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* changes the button appearance when hovered over */
+.home-button:hover {
+    background-color: #8ce8d9;
+}
+
 /* adjusts the animal cards for smaller screens */
 @media (max-width: 1000px) {
 
@@ -402,6 +482,27 @@ main {
     /* adjusts the Add Animal form for mobile screens */
     .animal-form {
         width: 100%;
+    }
+
+    /* reduces the 404 heading size */
+    .error-page h1 {
+        font-size: 48px;
+    }
+
+    /* reduces the 404 message heading size */
+    .error-page h2 {
+        font-size: 21px;
+    }
+
+    /* reduces the 404 paragraph size */
+    .error-page p {
+        font-size: 16px;
+    }
+
+    /* reduces the error image size on mobile */
+    .error-image {
+        max-width: 320px;
+        height: 210px;
     }
 
 }

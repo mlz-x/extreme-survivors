@@ -16,34 +16,50 @@
 
                 <section class="animal-form">
 
-                    <form action="/animals/<%= animal._id %>/edit" method="POST">
+                    <% if (typeof errorMessage !=="undefined" && errorMessage) { %>
+                        <p class="form-error" role="alert">
+                            <%= errorMessage %>
+                        </p>
+                        <% } %>
 
-                        <label for="name">Animal Name</label>
-                        <input type="text" id="name" name="name" value="<%= animal.name %>" required>
+                            <form action="/animals/<%= animal._id %>/edit" method="POST">
 
-                        <label for="scientificName">Scientific Name</label>
-                        <input type="text" id="scientificName" name="scientificName"
-                            value="<%= animal.scientificName %>" required>
+                                <label for="name">Animal Name</label>
+                                <input type="text" id="name" name="name" value="<%= animal.name || '' %>"
+                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    maxlength="80" required>
 
-                        <label for="animalType">Animal Type</label>
-                        <input type="text" id="animalType" name="animalType" value="<%= animal.animalType %>" required>
+                                <label for="scientificName">Scientific Name</label>
+                                <input type="text" id="scientificName" name="scientificName"
+                                    value="<%= animal.scientificName || '' %>" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*"
+                                    title="Please use letters only." minlength="2" maxlength="120" required>
 
-                        <label for="habitat">Habitat</label>
-                        <input type="text" id="habitat" name="habitat" value="<%= animal.habitat %>" required>
+                                <label for="animalType">Animal Type</label>
+                                <input type="text" id="animalType" name="animalType"
+                                    value="<%= animal.animalType || '' %>" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*"
+                                    title="Please use letters only." minlength="2" maxlength="50" required>
 
-                        <label for="survivalMethod">Survival Method</label>
-                        <textarea id="survivalMethod" name="survivalMethod"
-                            required><%= animal.survivalMethod %></textarea>
+                                <label for="habitat">Habitat</label>
+                                <input type="text" id="habitat" name="habitat" value="<%= animal.habitat || '' %>"
+                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    maxlength="100" required>
 
-                        <label for="description">Description</label>
-                        <textarea id="description" name="description" required><%= animal.description %></textarea>
+                                <label for="survivalMethod">Survival Method</label>
+                                <textarea id="survivalMethod" name="survivalMethod" minlength="10" maxlength="1000"
+                                    required><%= animal.survivalMethod || '' %></textarea>
 
-                        <label for="image">Image URL</label>
-                        <input type="text" id="image" name="image" value="<%= animal.image %>" required>
+                                <label for="description">Description</label>
+                                <textarea id="description" name="description" minlength="10" maxlength="1500"
+                                    required><%= animal.description || '' %></textarea>
 
-                        <button type="submit">Save Changes</button>
+                                <label for="image">Image URL or Image Path</label>
+                                <input type="text" id="image" name="image" value="<%= animal.image || '' %>"
+                                    maxlength="500" pattern="(https?://.+|/images/[^/\\]+)"
+                                    title="Enter an image URL or a local path such as /images/animal.jpg." required>
 
-                    </form>
+                                <button type="submit">Save Changes</button>
+
+                            </form>
 
                 </section>
 
