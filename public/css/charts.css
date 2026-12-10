@@ -8,15 +8,15 @@
 
 /* styles the main heading */
 .stats h2 {
-    color: #65d6c4;
+    color: #34483B;
     font-size: 36px;
     margin-bottom: 15px;
 }
 
 /* styles the total animals summary card */
 .summary-card {
-    background-color: #102b34;
-    border: 1px solid #65d6c4;
+    background-color: #FFFFFF;
+    border: 1px solid #82977D;
     border-radius: 12px;
     padding: 25px;
     max-width: 350px;
@@ -25,14 +25,14 @@
 
 /* styles the summary card heading */
 .summary-card h3 {
-    color: #b7c9cd;
+    color: #34483B;
     font-size: 18px;
     margin-bottom: 10px;
 }
 
 /* highlights the total animal count */
 .summary-number {
-    color: #65d6c4;
+    color: #82977D;
     font-size: 54px;
     font-weight: bold;
     line-height: 1.2;
@@ -40,7 +40,7 @@
 
 /* styles the summary card description */
 .summary-description {
-    color: #b7c9cd;
+    color: #34483B;
     font-size: 14px;
     margin-top: 10px;
 }
@@ -55,8 +55,8 @@
 
 /* styles chart cards */
 .chart-card {
-    background-color: #102b34;
-    border: 1px solid #526b75;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE8E5;
     border-radius: 12px;
     padding: 25px;
     margin: 30px 0;
@@ -65,27 +65,30 @@
 
 /* styles chart headings */
 .chart-card h3 {
-    color: #65d6c4;
+    color: #34483B;
     font-size: 23px;
     margin-bottom: 15px;
 }
 
 /* styles chart descriptions */
 .chart-card p {
-    color: #e8f1f2;
+    color: #34483B;
 }
 
 /* styles the period selector */
 #period {
     padding: 8px 12px;
     margin: 15px 0;
+    border: 1px solid #82977D;
     border-radius: 5px;
+    background-color: #FFFFFF;
+    color: #34483B;
     font-size: 15px;
 }
 
 /* styles the status message */
 #status {
-    color: #65d6c4;
+    color: #82977D;
     font-size: 16px;
     margin: 15px 0;
     min-height: 24px;

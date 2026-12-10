@@ -1,6 +1,28 @@
 
 // waits until the webpage has finished loading
-window.onload = function() {
+window.onload = function () {
+
+    // gets the search input
+    var searchInput = document.getElementById("search");
+
+    // checks whether the search input exists
+    if (searchInput) {
+
+        // sets the maximum search length to 50 characters
+        searchInput.maxLength = 50;
+
+        // adds an event that checks the input whenever the user types
+        searchInput.addEventListener("input", function () {
+
+            // removes anything that is not a letter, space or hyphen
+            this.value = this.value.replace(/[^A-Za-z -]/g, "");
+
+            // limits the search to 50 characters
+            this.value = this.value.substring(0, 50);
+
+        });
+
+    }
 
     // gets all the expand buttons on the homepage
     var expandButtons = document.getElementsByClassName("expand-button");
@@ -9,7 +31,7 @@ window.onload = function() {
     for (var i = 0; i < expandButtons.length; i++) {
 
         // adds a click event to the current button
-        expandButtons[i].addEventListener("click", function() {
+        expandButtons[i].addEventListener("click", function () {
 
             // gets the animal information section containing this button
             var animalInformation = this.parentElement;
@@ -137,14 +159,14 @@ window.onload = function() {
     }
 
     // moves to the previous slide when clicked
-    previousButton.addEventListener("click", function() {
+    previousButton.addEventListener("click", function () {
 
         showSlide(currentSlide - 1);
 
     });
 
     // moves to the next slide when clicked
-    nextButton.addEventListener("click", function() {
+    nextButton.addEventListener("click", function () {
 
         showSlide(currentSlide + 1);
 
@@ -154,7 +176,7 @@ window.onload = function() {
     for (var i = 0; i < carouselDots.length; i++) {
 
         // adds a click event to the current dot
-        carouselDots[i].addEventListener("click", function() {
+        carouselDots[i].addEventListener("click", function () {
 
             // gets the slide number stored in the button
             var slideNumber = parseInt(this.getAttribute("data-slide"));
@@ -167,7 +189,7 @@ window.onload = function() {
     }
 
     // allows visitors to navigate using the keyboard arrow keys
-    document.addEventListener("keydown", function(event) {
+    document.addEventListener("keydown", function (event) {
 
         // checks whether the visitor pressed the right arrow key
         if (event.key === "ArrowRight") {

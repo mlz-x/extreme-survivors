@@ -15,7 +15,7 @@
                     <h2>Extreme Survivors</h2>
 
                     <p>
-                        Explore ten remarkable animals and discover the unique adaptations
+                        Explore natures most remarkable animals and discover the unique adaptations
                         that allow them to survive in some of the harshest environments
                         on our planet.
                     </p>
@@ -31,7 +31,6 @@
 
                     <% } %>
 
-
                         <!-- displays search and filtering controls when animals exist -->
                         <% if (totalAnimals> 0) { %>
 
@@ -46,7 +45,10 @@
                                         <label for="search">Search animals</label>
 
                                         <input type="search" id="search" name="search"
-                                            placeholder="Search common or scientific name..." value="<%= search %>">
+                                            placeholder="Search common or scientific name..." value="<%= search %>"
+                                            maxlength="50" pattern="[A-Za-z0-9 -]*"
+                                            title="Use letters, numbers, spaces and hyphens only (maximum 50 characters)."
+                                            oninput="this.value = this.value.replace(/[^A-Za-z0-9 -]/g, '').slice(0, 50)">
 
                                     </div>
 
@@ -129,16 +131,14 @@
 
                             <% } %>
 
-
                                 <!-- checks whether the database contains any animals -->
                                 <% if (totalAnimals===0) { %>
 
                                     <section class="empty-state">
 
-                                        <h3>No animals have been added yet!</h3>
+                                        <h3>No animals have been added yet</h3>
 
                                         <p>
-                                            Our archive is waiting to be explored.
                                             Be the first to add an incredible survivor!
                                         </p>
 
@@ -148,7 +148,6 @@
 
                                     </section>
 
-
                                     <!-- checks whether the current search returned any animals -->
                                     <% } else if (animals.length===0) { %>
 
@@ -157,7 +156,7 @@
                                             <h3>No matching animals found</h3>
 
                                             <p>
-                                                We couldn't find any animals matching your search or filters.
+                                                We couldnt find any animals matching your search.
                                                 Try another search or clear your filters.
                                             </p>
 
@@ -166,7 +165,6 @@
                                             </a>
 
                                         </section>
-
 
                                         <% } else { %>
 
@@ -222,11 +220,10 @@
                                                                                     <button class="expand-button"
                                                                                         type="button"
                                                                                         aria-expanded="false">
-
                                                                                         Explore animal
-
                                                                                     </button>
 
+                                                                                    <!-- additional animal information -->
                                                                                     <div class="animal-details" hidden>
 
                                                                                         <p>
@@ -238,12 +235,6 @@
                                                                                             <strong>Survival
                                                                                                 method:</strong>
                                                                                             <%= animals[j].survivalMethod
-                                                                                                %>
-                                                                                        </p>
-
-                                                                                        <p>
-                                                                                            <strong>About:</strong>
-                                                                                            <%= animals[j].description
                                                                                                 %>
                                                                                         </p>
 
@@ -289,9 +280,7 @@
 
                                                     <button class="carousel-arrow" id="previous-slide" type="button"
                                                         aria-label="Previous slide">
-
                                                         &#10094;
-
                                                     </button>
 
                                                     <div class="carousel-dots">
@@ -310,9 +299,7 @@
 
                                                     <button class="carousel-arrow" id="next-slide" type="button"
                                                         aria-label="Next slide">
-
                                                         &#10095;
-
                                                     </button>
 
                                                 </div>

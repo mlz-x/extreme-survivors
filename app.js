@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -10,6 +9,15 @@ const app = express();
 
 // gets the port number from the environment file
 const PORT = process.env.PORT || 3000;
+
+// gets the mongodb connection string
+const dbURI = process.env.MONGODB_URI;
+
+// checks whether the database connection string exists
+if (!dbURI) {
+    console.error("MONGODB_URI is missing from the .env file");
+    process.exit(1);
+}
 
 // tells express to use ejs as the view engine
 app.set("view engine", "ejs");
@@ -653,7 +661,7 @@ app.use((req, res) => {
 
 
 // connects to the mongodb database
-mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(dbURI)
 
     .then(() => {
 

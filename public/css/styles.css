@@ -1,24 +1,20 @@
-/* sets the default styling for the entire website */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* sets the main colours and font used throughout the website */
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #071b22;
-    color: #e8f1f2;
+    background-color: #E7E4D9;
+    color: #34483B;
     line-height: 1.6;
-
-    /* keeps the footer at the bottom of short pages */
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* controls the main content area of the homepage */
 main {
     width: 90%;
     max-width: 1400px;
@@ -27,31 +23,64 @@ main {
     flex: 1;
 }
 
-/* styles the website introduction section */
+/* Header and navigation */
+
+header {
+    background-color: #DCE8E5;
+    border-bottom: 1px solid #A9C9D8;
+}
+
+nav ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    list-style: none;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 15px 30px;
+}
+
+nav a {
+    color: #34483B;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+nav li:nth-child(2) {
+    text-align: center;
+}
+
+nav li:nth-child(3) {
+    text-align: right;
+}
+
+nav li:nth-child(2) a {
+    font-size: 18px;
+}
+
+/* Introduction */
+
 .introduction {
     text-align: center;
     max-width: 800px;
     margin: 20px auto 50px;
 }
 
-/* styles the main introduction heading */
 .introduction h2 {
-    color: #65d6c4;
     font-size: 36px;
     margin-bottom: 15px;
 }
 
-/* styles the introduction paragraph */
 .introduction p {
-    color: #b7c9cd;
     font-size: 17px;
 }
 
-/* styles the success message */
+/* Messages */
+
 .success-message {
-    background-color: #173d35;
-    color: #8ce8d9;
-    border: 1px solid #65d6c4;
+    background-color: #DCE8E5;
+    border: 1px solid #34483B;
     border-radius: 8px;
     padding: 14px 20px;
     margin: 0 auto 30px;
@@ -60,24 +89,31 @@ main {
     font-weight: bold;
 }
 
-/* contains the search, filter and sorting controls */
+.form-error {
+    background-color: #F3DCDD;
+    color: #7D3038;
+    border: 1px solid #A94B55;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+/* Search and filters */
+
 .animal-controls {
-    background-color: #102b34;
-    border: 1px solid #24434b;
+    background-color: #DCE8E5;
+    border: 1px solid #A9C9D8;
     border-radius: 12px;
     padding: 25px;
     margin: 0 auto 35px;
     max-width: 1200px;
 }
 
-/* styles the controls heading */
 .animal-controls h3 {
-    color: #65d6c4;
     font-size: 22px;
     margin-bottom: 18px;
 }
 
-/* arranges the search and filter fields */
 .animal-search-form {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr auto;
@@ -85,7 +121,6 @@ main {
     align-items: end;
 }
 
-/* groups each search or filter field */
 .search-field,
 .filter-field,
 .sort-field {
@@ -94,35 +129,30 @@ main {
     gap: 6px;
 }
 
-/* styles the search and filter labels */
 .animal-search-form label {
-    color: #b7c9cd;
     font-size: 14px;
     font-weight: bold;
 }
 
-/* styles the search input and dropdowns */
 .animal-search-form input,
 .animal-search-form select {
     width: 100%;
     min-width: 0;
     padding: 11px 12px;
-    border: 1px solid #526b75;
+    border: 1px solid #82977D;
     border-radius: 6px;
-    background-color: #071b22;
-    color: #e8f1f2;
+    background-color: #F3F3EB;
+    color: #34483B;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
 }
 
-/* styles the search and filter controls when selected */
 .animal-search-form input:focus,
 .animal-search-form select:focus {
-    outline: 2px solid #65d6c4;
+    outline: 2px solid #34483B;
     outline-offset: 2px;
 }
 
-/* contains the Apply and Clear filters controls */
 .search-actions {
     display: flex;
     flex-direction: column;
@@ -130,73 +160,43 @@ main {
     align-items: center;
 }
 
-/* styles the Apply button */
 .search-actions button {
-    background-color: #65d6c4;
-    color: #071b22;
+    background-color: #34483B;
+    color: #F3F3EB;
     border: none;
     border-radius: 6px;
     padding: 11px 20px;
     font-size: 14px;
     font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
 }
 
-/* changes the Apply button colour when hovered over */
-.search-actions button:hover {
-    background-color: #8ce8d9;
-}
-
-/* styles the Clear filters link */
 .search-actions a {
-    color: #b7c9cd;
+    color: #34483B;
     font-size: 13px;
     text-decoration: underline;
 }
 
-/* changes the Clear filters link when hovered over */
-.search-actions a:hover {
-    color: #65d6c4;
-}
-
-/* displays the number of matching animals */
 .result-count {
-    color: #b7c9cd;
     font-size: 14px;
     margin-top: 18px;
 }
 
-/* highlights the animal counts */
-.result-count strong {
-    color: #65d6c4;
-}
+/* Animal carousel */
 
-/* contains the complete animal carousel */
-.animal-carousel {
-    width: 100%;
-}
-
-/* hides the slides that are not currently being displayed */
 .carousel-viewport {
-    width: 100%;
     overflow: hidden;
 }
 
-/* places the slides next to each other */
 .carousel-track {
     display: flex;
     transition: transform 0.45s ease;
 }
 
-/* makes each slide fill the carousel width */
 .carousel-slide {
     flex: 0 0 100%;
-    width: 100%;
     min-width: 100%;
 }
 
-/* creates a two-column grid for the animal cards */
 .animal-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -204,75 +204,45 @@ main {
     align-items: start;
 }
 
-/* styles each individual animal card */
+/* Animal cards */
+
 .animal-card {
     display: flex;
     flex-direction: row;
-    background-color: #102b34;
-    border: 1px solid #24434b;
+    background-color: #DCE8E5;
+    border: 1px solid #A9C9D8;
     border-radius: 14px;
     overflow: hidden;
     min-height: 300px;
     align-self: start;
-    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-/* adds a subtle effect when the visitor moves over a card */
-.animal-card:hover {
-    transform: translateY(-4px);
-    border-color: #65d6c4;
-}
-
-/* controls the image container inside each animal card */
 .animal-image {
     width: 45%;
     min-width: 45%;
     height: 300px;
     overflow: hidden;
     flex-shrink: 0;
-    background-color: #071b22;
+    background-color: #F3F3EB;
 }
 
-/* controls the animal photograph */
 .animal-image img {
     width: 100%;
     height: 300px;
     object-fit: cover;
-    object-position: center;
     display: block;
 }
 
-/* keeps the pompeii worm photograph fully visible */
-.animal-image img[src*="pompeii-worm"] {
+.animal-image img[src*="pompeii-worm"],
+.animal-image img[src*="antarctic-icefish"],
+.animal-image img[src*="saharan-silver-ant"],
+.animal-image img[src*="naked-mole-rat"],
+.animal-image img[src*="weddell-seal"],
+.animal-image img[src*="default.jpg"] {
     object-fit: contain;
-    object-position: center;
+    padding: 15px;
 }
 
-/* keeps the antarctic icefish photograph fully visible */
-.animal-image img[src*="antarctic-icefish"] {
-    object-fit: contain;
-    object-position: center;
-}
-
-/* keeps the saharan silver ant photograph fully visible */
-.animal-image img[src*="saharan-silver-ant"] {
-    object-fit: contain;
-    object-position: center;
-}
-
-/* keeps the naked mole-rat photograph fully visible */
-.animal-image img[src*="naked-mole-rat"] {
-    object-fit: contain;
-    object-position: center;
-}
-
-/* keeps the weddell seal photograph fully visible */
-.animal-image img[src*="weddell-seal"] {
-    object-fit: contain;
-    object-position: center;
-}
-
-/* controls the information displayed beside the image */
 .animal-information {
     width: 55%;
     padding: 22px;
@@ -281,83 +251,60 @@ main {
     align-items: flex-start;
 }
 
-/* styles the common name of each animal */
 .animal-information h3 {
-    color: #65d6c4;
     font-size: 23px;
     margin-bottom: 3px;
 }
 
-/* styles the scientific name */
 .scientific-name {
-    color: #a9c1c5;
     font-size: 14px;
     margin-bottom: 10px;
 }
 
-/* styles the animal type */
 .animal-type {
     display: inline-block;
-    color: #65d6c4;
-    background-color: #1b4248;
+    background-color: #A9C9D8;
     padding: 4px 10px;
     border-radius: 20px;
     font-size: 12px;
     margin-bottom: 12px;
 }
 
-/* styles the short description of each animal */
 .short-description {
-    color: #d0dddf;
+    color: #000000;
     font-size: 14px;
     margin-bottom: 15px;
 }
 
-/* styles the expand and collapse button */
 .expand-button {
-    background-color: #65d6c4;
-    color: #071b22;
+    background-color: #34483B;
+    color: #F3F3EB;
     border: none;
     border-radius: 6px;
     padding: 10px 18px;
     font-size: 14px;
     font-weight: bold;
-    cursor: pointer;
     margin-top: auto;
-    transition: background-color 0.3s ease;
 }
 
-/* changes the button colour when the visitor moves over it */
-.expand-button:hover {
-    background-color: #8ce8d9;
-}
-
-/* styles the additional information revealed when a card expands */
 .animal-details {
     width: 100%;
     margin-top: 18px;
     padding-top: 15px;
-    border-top: 1px solid #31515a;
+    border-top: 1px solid #82977D;
 }
 
-/* adds spacing between the additional information paragraphs */
 .animal-details p {
-    color: #c4d5d8;
     font-size: 14px;
     margin-bottom: 12px;
 }
 
-/* highlights the labels in the additional information */
-.animal-details strong {
-    color: #65d6c4;
-}
-
-/* ensures hidden animal details remain hidden */
 .animal-details[hidden] {
     display: none;
 }
 
-/* contains the arrows and navigation dots */
+/* Carousel navigation */
+
 .carousel-navigation {
     display: flex;
     align-items: center;
@@ -366,55 +313,41 @@ main {
     margin: 35px auto 10px;
 }
 
-/* styles the previous and next buttons */
 .carousel-arrow {
     background: none;
     border: none;
-    color: #e8f1f2;
+    color: #34483B;
     font-size: 22px;
     font-weight: bold;
-    cursor: pointer;
     padding: 5px;
-    transition: color 0.3s ease;
 }
 
-/* changes the arrow colour when hovered over */
-.carousel-arrow:hover:not(:disabled) {
-    color: #65d6c4;
-}
-
-/* styles arrows when they cannot be used */
 .carousel-arrow:disabled {
     opacity: 0.3;
     cursor: default;
 }
 
-/* places the navigation dots in a row */
 .carousel-dots {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-/* styles each navigation dot */
 .carousel-dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    border: 2px solid #526b75;
+    border: 2px solid #82977D;
     background-color: transparent;
-    cursor: pointer;
     padding: 0;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-/* highlights the currently selected navigation dot */
 .carousel-dot.active {
-    background-color: #b68cff;
-    border-color: #b68cff;
+    background-color: #82977D;
 }
 
-/* styles the Add Animal form */
+/* Animal forms */
+
 .animal-form {
     display: flex;
     flex-direction: column;
@@ -423,102 +356,72 @@ main {
     margin: 30px auto;
 }
 
-/* places each form label above its input */
 .animal-form label {
     display: block;
     margin-bottom: 5px;
 }
 
-/* styles the form input fields */
 .animal-form input,
 .animal-form textarea {
     width: 100%;
     padding: 10px;
-    border: 1px solid #526b75;
+    border: 1px solid #82977D;
     border-radius: 5px;
-    background-color: #102b34;
-    color: #e8f1f2;
+    background-color: #DCE8E5;
+    color: #34483B;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
 }
 
-/* gives the description field more height */
 .animal-form textarea {
     min-height: 100px;
     resize: vertical;
 }
 
-/* styles the Add Animal button */
 .animal-form button {
-    background-color: #65d6c4;
-    color: #071b22;
+    background-color: #34483B;
+    color: #F3F3EB;
     border: none;
     border-radius: 6px;
     padding: 12px 20px;
     font-size: 15px;
     font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+    margin-top: 10px;
 }
 
-/* changes the button colour when hovered over */
-.animal-form button:hover {
-    background-color: #8ce8d9;
-}
+/* Empty search results */
 
-/* displays form validation errors */
-.form-error {
-    background-color: #3b2024;
-    color: #ffb8bd;
-    border: 1px solid #d96b75;
-    border-radius: 6px;
-    padding: 12px;
-    margin-bottom: 15px;
-    line-height: 1.5;
-}
-
-/* styles the empty archive and no search results messages */
 .empty-state {
     text-align: center;
-    background-color: #102b34;
-    border: 1px solid #24434b;
+    background-color: #DCE8E5;
+    border: 1px solid #A9C9D8;
     border-radius: 14px;
     padding: 50px 20px;
     max-width: 700px;
     margin: 40px auto;
 }
 
-/* styles the empty state heading */
 .empty-state h3 {
-    color: #65d6c4;
     font-size: 25px;
     margin-bottom: 15px;
 }
 
-/* styles the empty state description */
 .empty-state p {
-    color: #b7c9cd;
     margin-bottom: 25px;
 }
 
-/* styles the empty state button */
 .empty-state-button {
     display: inline-block;
-    background-color: #65d6c4;
-    color: #071b22;
+    background-color: #34483B;
+    color: #F3F3EB;
     text-decoration: none;
     padding: 12px 22px;
     border-radius: 6px;
     font-weight: bold;
-    transition: background-color 0.3s ease;
 }
 
-/* changes the empty state button when hovered over */
-.empty-state-button:hover {
-    background-color: #8ce8d9;
-}
+/* 404 error page */
 
-/* styles the custom 404 error page */
 .error-page {
     text-align: center;
     max-width: 900px;
@@ -526,197 +429,127 @@ main {
     padding: 20px;
 }
 
-/* styles the main error heading */
 .error-page h1 {
-    color: #65d6c4;
     font-size: 65px;
     line-height: 1.1;
     margin-bottom: 15px;
 }
 
-/* styles the error message */
 .error-page h2 {
-    color: #e8f1f2;
     font-size: 27px;
     margin-bottom: 12px;
 }
 
-/* styles the additional error information */
 .error-page p {
-    color: #b7c9cd;
     font-size: 17px;
     margin-bottom: 25px;
 }
 
-/* centres and reduces the animal photograph */
 .error-image {
     display: block;
     width: 100%;
     max-width: 400px;
     height: 250px;
     object-fit: cover;
-    object-position: center;
-    border: 3px solid #24434b;
+    border: 3px solid #A9C9D8;
     border-radius: 18px;
     margin: 0 auto 25px;
 }
 
-/* styles the return home button */
 .home-button {
     display: inline-block;
-    background-color: #65d6c4;
-    color: #071b22;
+    background-color: #34483B;
+    color: #F3F3EB;
     text-decoration: none;
     padding: 14px 28px;
     border-radius: 8px;
     font-size: 17px;
     font-weight: bold;
-    transition: background-color 0.3s ease;
 }
 
-/* changes the button appearance when hovered over */
-.home-button:hover {
-    background-color: #8ce8d9;
-}
+/* Mobile layout */
 
-/* adjusts the animal cards for smaller screens */
-@media (max-width: 1000px) {
-
-    /* changes the animal collection to a single column */
-    .animal-grid {
-        grid-template-columns: 1fr;
-    }
-
-    /* allows the search controls to wrap on smaller screens */
-    .animal-search-form {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* allows the search field to use the full row */
-    .search-field {
-        grid-column: 1 / -1;
-    }
-
-    /* places the search actions together */
-    .search-actions {
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-    }
-
-}
-
-/* adjusts the layout for mobile devices */
 @media (max-width: 600px) {
 
-    /* reduces the width of the main content */
     main {
         width: 94%;
         padding: 25px 0;
     }
 
-    /* reduces the introduction heading size */
     .introduction h2 {
         font-size: 28px;
     }
 
-    /* reduces the search controls padding */
     .animal-controls {
         padding: 18px;
     }
 
-    /* stacks the search and filter fields */
     .animal-search-form {
         grid-template-columns: 1fr;
     }
 
-    /* resets the search field grid position */
     .search-field {
         grid-column: auto;
     }
 
-    /* stacks the search actions */
     .search-actions {
-        flex-direction: column;
         align-items: stretch;
     }
 
-    /* makes the Apply button fill the available width */
     .search-actions button {
         width: 100%;
     }
 
-    /* displays the image above the information on mobile */
     .animal-card {
         flex-direction: column;
     }
 
-    /* makes the image fill the width of the card */
     .animal-image {
         width: 100%;
         min-width: 100%;
         height: 230px;
     }
 
-    /* sets a consistent image height on mobile */
     .animal-image img {
-        width: 100%;
         height: 230px;
     }
 
-    /* makes the information fill the width of the card */
     .animal-information {
         width: 100%;
         padding: 20px;
     }
 
-    /* reduces the animal name size on mobile */
     .animal-information h3 {
         font-size: 21px;
     }
 
-    /* reduces the spacing around the carousel navigation */
     .carousel-navigation {
         gap: 12px;
         margin-top: 25px;
     }
 
-    /* reduces the spacing between navigation dots */
     .carousel-dots {
         gap: 9px;
     }
 
-    /* adjusts the Add Animal form for mobile screens */
     .animal-form {
         width: 100%;
     }
 
-    /* reduces the 404 heading size */
     .error-page h1 {
         font-size: 48px;
     }
 
-    /* reduces the 404 message heading size */
     .error-page h2 {
         font-size: 21px;
     }
 
-    /* reduces the 404 paragraph size */
     .error-page p {
         font-size: 16px;
     }
 
-    /* reduces the error image size on mobile */
     .error-image {
         max-width: 320px;
         height: 210px;
     }
-
-}
-
-/* displays the default image without cropping on desktop and mobile */
-.animal-image img[src*="default.jpg"] {
-    object-fit: contain;
-    object-position: center;
-    padding: 15px;
 }
