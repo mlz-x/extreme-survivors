@@ -156,7 +156,18 @@ function drawTypeChart(counts) {
 
             datasets: [{
                 label: "Animals by Type",
-                data: data
+                data: data,
+
+                backgroundColor: [
+                    "#65d6c4",
+                    "#f4a261",
+                    "#6ca6cd",
+                    "#c792ea",
+                    "#a8b5bd"
+                ],
+
+                borderColor: "#102b34",
+                borderWidth: 3
             }]
         },
 
@@ -186,6 +197,19 @@ function drawHabitatChart(counts) {
     const labels = counts.map(item => item._id);
     const data = counts.map(item => item.count);
 
+    // assigns a colour based on each habitat
+    const habitatColours = {
+        Desert: "#d9a441",
+        Ocean: "#3498db",
+        Polar: "#e8f1f2",
+        Other: "#84949b"
+    };
+
+    // gives each habitat its matching colour
+    const barColours = labels.map(habitat => {
+        return habitatColours[habitat] || "#84949b";
+    });
+
     habitatChart = new Chart(habitatCanvas, {
 
         type: "bar",
@@ -195,7 +219,11 @@ function drawHabitatChart(counts) {
 
             datasets: [{
                 label: "Number of animals",
-                data: data
+                data: data,
+                backgroundColor: barColours,
+                borderColor: barColours,
+                borderWidth: 1,
+                borderRadius: 6
             }]
         },
 

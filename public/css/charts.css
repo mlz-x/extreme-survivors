@@ -1,6 +1,6 @@
 /* styles the statistics page */
 .stats {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 40px auto;
     padding: 20px;
     text-align: center;
@@ -13,6 +13,14 @@
     margin-bottom: 15px;
 }
 
+/* displays the category charts side by side */
+.category-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
 /* styles chart cards */
 .chart-card {
     background-color: #102b34;
@@ -20,6 +28,7 @@
     border-radius: 12px;
     padding: 25px;
     margin: 30px 0;
+    min-width: 0;
 }
 
 /* styles chart headings */
@@ -73,6 +82,11 @@
 
     .stats h2 {
         font-size: 28px;
+    }
+
+    .category-charts {
+        grid-template-columns: 1fr;
+        gap: 0;
     }
 
     .chart-card {
