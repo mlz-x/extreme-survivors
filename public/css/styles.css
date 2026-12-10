@@ -283,6 +283,58 @@ main {
     border-color: #b68cff;
 }
 
+/* styles the Add Animal form */
+.animal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+/* places each form label above its input */
+.animal-form label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* styles the form input fields */
+.animal-form input,
+.animal-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #526b75;
+    border-radius: 5px;
+    background-color: #102b34;
+    color: #e8f1f2;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+}
+
+/* gives the description field more height */
+.animal-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* styles the Add Animal button */
+.animal-form button {
+    background-color: #65d6c4;
+    color: #071b22;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* changes the button colour when hovered over */
+.animal-form button:hover {
+    background-color: #8ce8d9;
+}
+
 /* adjusts the animal cards for smaller screens */
 @media (max-width: 1000px) {
 
@@ -345,6 +397,11 @@ main {
     /* reduces the spacing between navigation dots */
     .carousel-dots {
         gap: 9px;
+    }
+
+    /* adjusts the Add Animal form for mobile screens */
+    .animal-form {
+        width: 100%;
     }
 
 }

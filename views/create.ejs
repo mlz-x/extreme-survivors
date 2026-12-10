@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head", { title: title }) %>
+
+    <body>
+
+        <%- include("partials/nav") %>
+
+            <main>
+
+                <section class="introduction">
+                    <h2>Add a New Animal</h2>
+                    <p>Add a new animal to the Extreme Survivors archive.</p>
+                </section>
+
+                <section class="animal-form">
+
+                    <form action="/create" method="POST">
+
+                        <label for="name">Animal Name</label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="scientificName">Scientific Name</label>
+                        <input type="text" id="scientificName" name="scientificName" required>
+
+                        <label for="animalType">Animal Type</label>
+                        <input type="text" id="animalType" name="animalType" required>
+
+                        <label for="habitat">Habitat</label>
+                        <input type="text" id="habitat" name="habitat" required>
+
+                        <label for="survivalMethod">Survival Method</label>
+                        <textarea id="survivalMethod" name="survivalMethod" required></textarea>
+
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" required></textarea>
+
+                        <label for="image">Image URL</label>
+                        <input type="text" id="image" name="image" required>
+
+                        <button type="submit">Add Animal</button>
+
+                    </form>
+
+                </section>
+
+            </main>
+
+            <%- include("partials/footer") %>
+
+    </body>
+
+</html>

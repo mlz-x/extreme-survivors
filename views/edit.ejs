@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("partials/head", { title: title }) %>
+
+    <body>
+
+        <%- include("partials/nav") %>
+
+            <main>
+
+                <section class="introduction">
+                    <h2>Edit Animal</h2>
+                    <p>Update the information for <%= animal.name %>.</p>
+                </section>
+
+                <section class="animal-form">
+
+                    <form action="/animals/<%= animal._id %>/edit" method="POST">
+
+                        <label for="name">Animal Name</label>
+                        <input type="text" id="name" name="name" value="<%= animal.name %>" required>
+
+                        <label for="scientificName">Scientific Name</label>
+                        <input type="text" id="scientificName" name="scientificName"
+                            value="<%= animal.scientificName %>" required>
+
+                        <label for="animalType">Animal Type</label>
+                        <input type="text" id="animalType" name="animalType" value="<%= animal.animalType %>" required>
+
+                        <label for="habitat">Habitat</label>
+                        <input type="text" id="habitat" name="habitat" value="<%= animal.habitat %>" required>
+
+                        <label for="survivalMethod">Survival Method</label>
+                        <textarea id="survivalMethod" name="survivalMethod"
+                            required><%= animal.survivalMethod %></textarea>
+
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" required><%= animal.description %></textarea>
+
+                        <label for="image">Image URL</label>
+                        <input type="text" id="image" name="image" value="<%= animal.image %>" required>
+
+                        <button type="submit">Save Changes</button>
+
+                    </form>
+
+                </section>
+
+            </main>
+
+            <%- include("partials/footer") %>
+
+    </body>
+
+</html>

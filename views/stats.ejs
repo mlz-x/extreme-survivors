@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include("./partials/head.ejs") %>
+
+    <body>
+
+        <%- include("./partials/nav.ejs") %>
+
+            <main class="stats">
+
+                <h2>Animal Statistics</h2>
+
+                <p>Explore statistics from the Extreme Survivors animal archive.</p>
+
+                <!-- Animals added over time -->
+                <section class="chart-card">
+
+                    <h3>Animals Added to the Archive</h3>
+
+                    <label for="period">Group animals by:</label>
+
+                    <select id="period">
+                        <option value="day">Day</option>
+                        <option value="week">Week</option>
+                        <option value="month" selected>Month</option>
+                    </select>
+
+                    <p id="status" role="status"></p>
+
+                    <div class="chart-box">
+                        <canvas id="postsChart"></canvas>
+                    </div>
+
+                </section>
+
+                <!-- Animals by type -->
+                <section class="chart-card">
+
+                    <h3>Animals by Type</h3>
+
+                    <p>Distribution of animals across different animal categories.</p>
+
+                    <div class="chart-box pie-chart">
+                        <canvas id="typeChart"></canvas>
+                    </div>
+
+                </section>
+
+                <!-- Animals by habitat -->
+                <section class="chart-card">
+
+                    <h3>Animals by Habitat</h3>
+
+                    <p>Number of animals found in different habitats.</p>
+
+                    <div class="chart-box">
+                        <canvas id="habitatChart"></canvas>
+                    </div>
+
+                </section>
+
+            </main>
+
+            <script src="/vendor/chart.js/chart.umd.min.js"></script>
+            <script src="/js/stats.js"></script>
+
+    </body>
+
+</html>

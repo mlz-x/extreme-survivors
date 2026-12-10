@@ -1,0 +1,86 @@
+/* styles the statistics page */
+.stats {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* styles the main heading */
+.stats h2 {
+    color: #65d6c4;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+/* styles chart cards */
+.chart-card {
+    background-color: #102b34;
+    border: 1px solid #526b75;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+}
+
+/* styles chart headings */
+.chart-card h3 {
+    color: #65d6c4;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+/* styles chart descriptions */
+.chart-card p {
+    color: #e8f1f2;
+}
+
+/* styles the period selector */
+#period {
+    padding: 8px 12px;
+    margin: 15px 0;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+/* styles the status message */
+#status {
+    color: #65d6c4;
+    font-size: 16px;
+    margin: 15px 0;
+    min-height: 24px;
+}
+
+/* controls chart dimensions */
+.chart-box {
+    position: relative;
+    height: 350px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+/* controls pie chart dimensions */
+.pie-chart {
+    max-width: 550px;
+    height: 350px;
+}
+
+/* responsive layout */
+@media (max-width: 768px) {
+
+    .stats {
+        padding: 10px;
+    }
+
+    .stats h2 {
+        font-size: 28px;
+    }
+
+    .chart-card {
+        padding: 15px;
+    }
+
+    .chart-box {
+        height: 300px;
+    }
+
+}
