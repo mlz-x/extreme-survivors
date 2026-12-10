@@ -24,8 +24,6 @@ main {
     max-width: 1400px;
     margin: 0 auto;
     padding: 40px 0;
-
-    /* allows the main content to fill available space */
     flex: 1;
 }
 
@@ -47,6 +45,131 @@ main {
 .introduction p {
     color: #b7c9cd;
     font-size: 17px;
+}
+
+/* styles the success message */
+.success-message {
+    background-color: #173d35;
+    color: #8ce8d9;
+    border: 1px solid #65d6c4;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 0 auto 30px;
+    max-width: 700px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* contains the search, filter and sorting controls */
+.animal-controls {
+    background-color: #102b34;
+    border: 1px solid #24434b;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 0 auto 35px;
+    max-width: 1200px;
+}
+
+/* styles the controls heading */
+.animal-controls h3 {
+    color: #65d6c4;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+/* arranges the search and filter fields */
+.animal-search-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+/* groups each search or filter field */
+.search-field,
+.filter-field,
+.sort-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* styles the search and filter labels */
+.animal-search-form label {
+    color: #b7c9cd;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* styles the search input and dropdowns */
+.animal-search-form input,
+.animal-search-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #526b75;
+    border-radius: 6px;
+    background-color: #071b22;
+    color: #e8f1f2;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+/* styles the search and filter controls when selected */
+.animal-search-form input:focus,
+.animal-search-form select:focus {
+    outline: 2px solid #65d6c4;
+    outline-offset: 2px;
+}
+
+/* contains the Apply and Clear filters controls */
+.search-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+
+/* styles the Apply button */
+.search-actions button {
+    background-color: #65d6c4;
+    color: #071b22;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* changes the Apply button colour when hovered over */
+.search-actions button:hover {
+    background-color: #8ce8d9;
+}
+
+/* styles the Clear filters link */
+.search-actions a {
+    color: #b7c9cd;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+/* changes the Clear filters link when hovered over */
+.search-actions a:hover {
+    color: #65d6c4;
+}
+
+/* displays the number of matching animals */
+.result-count {
+    color: #b7c9cd;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+/* highlights the animal counts */
+.result-count strong {
+    color: #65d6c4;
 }
 
 /* contains the complete animal carousel */
@@ -354,6 +477,47 @@ main {
     line-height: 1.5;
 }
 
+/* styles the empty archive and no search results messages */
+.empty-state {
+    text-align: center;
+    background-color: #102b34;
+    border: 1px solid #24434b;
+    border-radius: 14px;
+    padding: 50px 20px;
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+/* styles the empty state heading */
+.empty-state h3 {
+    color: #65d6c4;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+/* styles the empty state description */
+.empty-state p {
+    color: #b7c9cd;
+    margin-bottom: 25px;
+}
+
+/* styles the empty state button */
+.empty-state-button {
+    display: inline-block;
+    background-color: #65d6c4;
+    color: #071b22;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* changes the empty state button when hovered over */
+.empty-state-button:hover {
+    background-color: #8ce8d9;
+}
+
 /* styles the custom 404 error page */
 .error-page {
     text-align: center;
@@ -423,6 +587,23 @@ main {
         grid-template-columns: 1fr;
     }
 
+    /* allows the search controls to wrap on smaller screens */
+    .animal-search-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* allows the search field to use the full row */
+    .search-field {
+        grid-column: 1 / -1;
+    }
+
+    /* places the search actions together */
+    .search-actions {
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
 }
 
 /* adjusts the layout for mobile devices */
@@ -437,6 +618,32 @@ main {
     /* reduces the introduction heading size */
     .introduction h2 {
         font-size: 28px;
+    }
+
+    /* reduces the search controls padding */
+    .animal-controls {
+        padding: 18px;
+    }
+
+    /* stacks the search and filter fields */
+    .animal-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    /* resets the search field grid position */
+    .search-field {
+        grid-column: auto;
+    }
+
+    /* stacks the search actions */
+    .search-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* makes the Apply button fill the available width */
+    .search-actions button {
+        width: 100%;
     }
 
     /* displays the image above the information on mobile */
@@ -505,4 +712,11 @@ main {
         height: 210px;
     }
 
+}
+
+/* displays the default image without cropping on desktop and mobile */
+.animal-image img[src*="default.jpg"] {
+    object-fit: contain;
+    object-position: center;
+    padding: 15px;
 }

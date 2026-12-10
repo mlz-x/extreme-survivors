@@ -41,12 +41,35 @@ function getValidationMessage(error) {
 }
 
 
-// displays the statistics page
-app.get("/stats", (req, res) => {
+// removes special regular expression characters from search text
+function escapeRegex(value) {
 
-    res.render("stats", {
-        title: "Statistics"
-    });
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+}
+
+
+// displays the statistics page
+app.get("/stats", async (req, res) => {
+
+    try {
+
+        // counts all animals in the database
+        const totalAnimals = await Animal.countDocuments();
+
+        // displays the statistics page and passes the total animal count
+        res.render("stats", {
+            title: "Statistics",
+            totalAnimals: totalAnimals
+        });
+
+    } catch (error) {
+
+        console.log("Error loading statistics page:", error);
+
+        res.status(500).send("Error loading statistics");
+
+    }
 
 });
 
@@ -131,24 +154,116 @@ app.get("/", async (req, res) => {
 
     try {
 
-        // retrieves all animal records from mongodb
-        const animals = await Animal.find();
+        // gets the search term from the URL
+        const search = typeof req.query.search === "string"
+            ? req.query.search.trim()
+            : "";
+
+        // gets the selected animal type
+        const selectedType = typeof req.query.type === "string"
+            ? req.query.type
+            : "";
+
+        // gets the selected sorting option
+        const selectedSort = typeof req.query.sort === "string"
+            ? req.query.sort
+            : "name";
+
+        // stores the search and filter conditions
+        const conditions = [];
+
+        // searches common names and scientific names
+        if (search) {
+
+            const searchRegex = new RegExp(escapeRegex(search), "i");
+
+            conditions.push({
+
+                $or: [
+                    { name: searchRegex },
+                    { scientificName: searchRegex }
+                ]
+
+            });
+
+        }
+
+        // stores the available animal type filters
+        const typePatterns = {
+
+            mammals: /mammal/i,
+            fish: /fish/i,
+            amphibians: /amphibian/i,
+            invertebrates: /invertebrate/i
+
+        };
+
+        // adds the selected animal type to the search conditions
+        if (typePatterns[selectedType]) {
+
+            conditions.push({
+                animalType: typePatterns[selectedType]
+            });
+
+        } else if (selectedType === "other") {
+
+            // finds animal types that do not match the main categories
+            conditions.push({
+
+                animalType: {
+                    $not: /(mammal|fish|amphibian|invertebrate)/i
+                }
+
+            });
+
+        }
+
+        // combines the search and filter conditions
+        const animalQuery = conditions.length > 0
+            ? { $and: conditions }
+            : {};
+
+        // stores the available sorting options
+        const sortOptions = {
+
+            name: { name: 1 },
+            newest: { createdAt: -1 },
+            oldest: { createdAt: 1 }
+
+        };
+
+        // uses the selected sorting option
+        const sortOrder = sortOptions[selectedSort] || sortOptions.name;
+
+        // retrieves the matching animals from mongodb
+        const animals = await Animal.find(animalQuery).sort(sortOrder);
+
+        // counts all animals, regardless of the current filters
+        const totalAnimals = await Animal.countDocuments();
 
         // stores the available success messages
         const successMessages = {
+
             created: "Animal successfully added!",
             updated: "Animal successfully updated!",
             deleted: "Animal successfully deleted!"
+
         };
 
         // gets the appropriate success message
         const successMessage = successMessages[req.query.success] || null;
 
-        // loads the homepage and passes the animal records and message to ejs
+        // loads the homepage and passes the animal records and search options to ejs
         res.render("index", {
+
             title: "Home",
             animals: animals,
+            totalAnimals: totalAnimals,
+            search: search,
+            selectedType: selectedType,
+            selectedSort: selectedSort,
             successMessage: successMessage
+
         });
 
     } catch (error) {
@@ -166,9 +281,11 @@ app.get("/", async (req, res) => {
 app.get("/create", (req, res) => {
 
     res.render("create", {
+
         title: "Add Animal",
         animal: {},
         errorMessage: null
+
     });
 
 });

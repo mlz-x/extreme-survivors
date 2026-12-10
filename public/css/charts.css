@@ -13,6 +13,38 @@
     margin-bottom: 15px;
 }
 
+/* styles the total animals summary card */
+.summary-card {
+    background-color: #102b34;
+    border: 1px solid #65d6c4;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 350px;
+    margin: 30px auto;
+}
+
+/* styles the summary card heading */
+.summary-card h3 {
+    color: #b7c9cd;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* highlights the total animal count */
+.summary-number {
+    color: #65d6c4;
+    font-size: 54px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* styles the summary card description */
+.summary-description {
+    color: #b7c9cd;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
 /* displays the category charts side by side */
 .category-charts {
     display: grid;
@@ -95,6 +127,10 @@
 
     .chart-box {
         height: 300px;
+    }
+
+    .summary-card {
+        max-width: 100%;
     }
 
 }

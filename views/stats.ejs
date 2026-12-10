@@ -1,17 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<%- include("./partials/head.ejs") %>
+<%- include("partials/head", { title: title }) %>
 
     <body>
 
-        <%- include("./partials/nav.ejs") %>
+        <%- include("partials/nav") %>
 
             <main class="stats">
 
                 <h2>Animal Statistics</h2>
 
                 <p>Explore statistics from the Extreme Survivors animal archive.</p>
+
+                <!-- displays the total number of animals in the archive -->
+                <section class="summary-card">
+
+                    <h3>Total Animals</h3>
+
+                    <p class="summary-number">
+                        <%= totalAnimals %>
+                    </p>
+
+                    <p class="summary-description">
+                        Animals currently stored in the archive
+                    </p>
+
+                </section>
 
                 <!-- Animals added over time -->
                 <section class="chart-card">
@@ -34,7 +49,7 @@
 
                 </section>
 
-                <!-- Displays the two category charts side by side -->
+                <!-- displays the two category charts side by side -->
                 <div class="category-charts">
 
                     <!-- Animals by type -->

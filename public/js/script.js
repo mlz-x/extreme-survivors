@@ -55,6 +55,11 @@ window.onload = function() {
     var previousButton = document.getElementById("previous-slide");
     var nextButton = document.getElementById("next-slide");
 
+    // checks whether the carousel exists
+    if (!carouselTrack || !previousButton || !nextButton) {
+        return;
+    }
+
     // stores the currently selected slide
     var currentSlide = 0;
 

@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<!-- includes the head partial and passes the page title to it -->
 <%- include("partials/head", { title: title }) %>
 
     <body>
 
-        <!-- includes the navigation partial -->
         <%- include("partials/nav") %>
 
             <main>
@@ -25,213 +23,303 @@
                 </section>
 
                 <!-- displays a success message after an animal operation -->
-                <% if (typeof successMessage !=="undefined" && successMessage) { %>
+                <% if (successMessage) { %>
 
-                    <div style="
-                background-color: #173d35;
-                color: #8ce8d9;
-                border: 1px solid #65d6c4;
-                border-radius: 8px;
-                padding: 14px 20px;
-                margin: 0 auto 30px;
-                max-width: 700px;
-                text-align: center;
-                font-weight: bold;
-            " role="status">
-
+                    <div class="success-message" role="status">
                         <%= successMessage %>
-
                     </div>
 
                     <% } %>
 
-                        <!-- checks whether any animals exist in the database -->
-                        <% if (animals.length===0) { %>
 
-                            <!-- displays a friendly message when the archive is empty -->
-                            <section style="
-                text-align: center;
-                background-color: #102b34;
-                border: 1px solid #24434b;
-                border-radius: 14px;
-                padding: 50px 20px;
-                max-width: 700px;
-                margin: 40px auto;
-            ">
+                        <!-- displays search and filtering controls when animals exist -->
+                        <% if (totalAnimals> 0) { %>
 
-                                <h3 style="
-                    color: #65d6c4;
-                    font-size: 25px;
-                    margin-bottom: 15px;
-                ">
-                                    No animals have been added yet!
-                                </h3>
+                            <section class="animal-controls">
 
-                                <p style="
-                    color: #b7c9cd;
-                    margin-bottom: 25px;
-                ">
-                                    Our archive is waiting to be explored.
-                                    Be the first to add an incredible survivor!
+                                <h3>Explore the Archive</h3>
+
+                                <form action="/" method="GET" class="animal-search-form">
+
+                                    <div class="search-field">
+
+                                        <label for="search">Search animals</label>
+
+                                        <input type="search" id="search" name="search"
+                                            placeholder="Search common or scientific name..." value="<%= search %>">
+
+                                    </div>
+
+                                    <div class="filter-field">
+
+                                        <label for="type">Animal type</label>
+
+                                        <select id="type" name="type">
+
+                                            <option value="">All animal types</option>
+
+                                            <option value="mammals" <%=selectedType==="mammals" ? "selected" : "" %>>
+                                                Mammals
+                                            </option>
+
+                                            <option value="fish" <%=selectedType==="fish" ? "selected" : "" %>>
+                                                Fish
+                                            </option>
+
+                                            <option value="amphibians" <%=selectedType==="amphibians" ? "selected" : ""
+                                                %>>
+                                                Amphibians
+                                            </option>
+
+                                            <option value="invertebrates" <%=selectedType==="invertebrates" ? "selected"
+                                                : "" %>>
+                                                Invertebrates
+                                            </option>
+
+                                            <option value="other" <%=selectedType==="other" ? "selected" : "" %>>
+                                                Other
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="sort-field">
+
+                                        <label for="sort">Sort by</label>
+
+                                        <select id="sort" name="sort">
+
+                                            <option value="name" <%=selectedSort==="name" ? "selected" : "" %>>
+                                                Name (A-Z)
+                                            </option>
+
+                                            <option value="newest" <%=selectedSort==="newest" ? "selected" : "" %>>
+                                                Newest first
+                                            </option>
+
+                                            <option value="oldest" <%=selectedSort==="oldest" ? "selected" : "" %>>
+                                                Oldest first
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="search-actions">
+
+                                        <button type="submit">Apply</button>
+
+                                        <a href="/">Clear filters</a>
+
+                                    </div>
+
+                                </form>
+
+                                <p class="result-count">
+                                    Showing <strong>
+                                        <%= animals.length %>
+                                    </strong> of
+                                    <strong>
+                                        <%= totalAnimals %>
+                                    </strong> animals
                                 </p>
-
-                                <a href="/create" style="
-                    display: inline-block;
-                    background-color: #65d6c4;
-                    color: #071b22;
-                    text-decoration: none;
-                    padding: 12px 22px;
-                    border-radius: 6px;
-                    font-weight: bold;
-                ">
-                                    Add Your First Animal
-                                </a>
 
                             </section>
 
-                            <% } else { %>
+                            <% } %>
 
-                                <!-- contains the animal carousel -->
-                                <section class="animal-carousel">
 
-                                    <div class="carousel-viewport">
+                                <!-- checks whether the database contains any animals -->
+                                <% if (totalAnimals===0) { %>
 
-                                        <div class="carousel-track">
+                                    <section class="empty-state">
 
-                                            <% var slideCount=Math.ceil(animals.length / 2); %>
+                                        <h3>No animals have been added yet!</h3>
 
-                                                <% for (var i=0; i < animals.length; i +=2) { %>
+                                        <p>
+                                            Our archive is waiting to be explored.
+                                            Be the first to add an incredible survivor!
+                                        </p>
 
-                                                    <div class="carousel-slide">
+                                        <a href="/create" class="empty-state-button">
+                                            Add Your First Animal
+                                        </a>
 
-                                                        <section class="animal-grid">
+                                    </section>
 
-                                                            <% for (var j=i; j < i + 2 && j < animals.length; j++) { %>
 
-                                                                <article class="animal-card">
+                                    <!-- checks whether the current search returned any animals -->
+                                    <% } else if (animals.length===0) { %>
 
-                                                                    <div class="animal-image">
+                                        <section class="empty-state">
 
-                                                                        <img src="<%= animals[j].image %>"
-                                                                            alt="<%= animals[j].name %>">
+                                            <h3>No matching animals found</h3>
 
-                                                                    </div>
+                                            <p>
+                                                We couldn't find any animals matching your search or filters.
+                                                Try another search or clear your filters.
+                                            </p>
 
-                                                                    <div class="animal-information">
+                                            <a href="/" class="empty-state-button">
+                                                Show All Animals
+                                            </a>
 
-                                                                        <h3>
-                                                                            <%= animals[j].name %>
-                                                                        </h3>
+                                        </section>
 
-                                                                        <p class="scientific-name">
-                                                                            <em>
-                                                                                <%= animals[j].scientificName %>
-                                                                            </em>
-                                                                        </p>
 
-                                                                        <p class="animal-type">
-                                                                            <%= animals[j].animalType %>
-                                                                        </p>
+                                        <% } else { %>
 
-                                                                        <p class="short-description">
-                                                                            <%= animals[j].description %>
-                                                                        </p>
+                                            <!-- contains the animal carousel -->
+                                            <section class="animal-carousel">
 
-                                                                        <button class="expand-button" type="button"
-                                                                            aria-expanded="false">
+                                                <div class="carousel-viewport">
 
-                                                                            Explore animal
+                                                    <div class="carousel-track">
 
-                                                                        </button>
+                                                        <% var slideCount=Math.ceil(animals.length / 2); %>
 
-                                                                        <div class="animal-details" hidden>
+                                                            <% for (var i=0; i < animals.length; i +=2) { %>
 
-                                                                            <p>
-                                                                                <strong>Habitat:</strong>
-                                                                                <%= animals[j].habitat %>
-                                                                            </p>
+                                                                <div class="carousel-slide">
 
-                                                                            <p>
-                                                                                <strong>Survival method:</strong>
-                                                                                <%= animals[j].survivalMethod %>
-                                                                            </p>
+                                                                    <section class="animal-grid">
 
-                                                                            <p>
-                                                                                <strong>About:</strong>
-                                                                                <%= animals[j].description %>
-                                                                            </p>
+                                                                        <% for (var j=i; j < i + 2 && j <
+                                                                            animals.length; j++) { %>
 
-                                                                        </div>
+                                                                            <article class="animal-card">
 
-                                                                        <div class="animal-actions">
+                                                                                <div class="animal-image">
 
-                                                                            <a
-                                                                                href="/animals/<%= animals[j]._id %>/edit">
-                                                                                Edit
-                                                                            </a>
+                                                                                    <img src="<%= animals[j].image || '/images/default.jpg' %>"
+                                                                                        alt="<%= animals[j].name %>"
+                                                                                        onerror="this.onerror=null; this.src='/images/default.jpg';">
 
-                                                                            <form
-                                                                                action="/animals/<%= animals[j]._id %>/delete"
-                                                                                method="POST"
-                                                                                onsubmit="return confirm('Are you sure you want to delete this animal?');">
+                                                                                </div>
 
-                                                                                <button type="submit">Delete</button>
+                                                                                <div class="animal-information">
 
-                                                                            </form>
+                                                                                    <h3>
+                                                                                        <%= animals[j].name %>
+                                                                                    </h3>
 
-                                                                        </div>
+                                                                                    <p class="scientific-name">
+                                                                                        <em>
+                                                                                            <%= animals[j].scientificName
+                                                                                                %>
+                                                                                        </em>
+                                                                                    </p>
 
-                                                                    </div>
+                                                                                    <p class="animal-type">
+                                                                                        <%= animals[j].animalType %>
+                                                                                    </p>
 
-                                                                </article>
+                                                                                    <p class="short-description">
+                                                                                        <%= animals[j].description %>
+                                                                                    </p>
+
+                                                                                    <button class="expand-button"
+                                                                                        type="button"
+                                                                                        aria-expanded="false">
+
+                                                                                        Explore animal
+
+                                                                                    </button>
+
+                                                                                    <div class="animal-details" hidden>
+
+                                                                                        <p>
+                                                                                            <strong>Habitat:</strong>
+                                                                                            <%= animals[j].habitat %>
+                                                                                        </p>
+
+                                                                                        <p>
+                                                                                            <strong>Survival
+                                                                                                method:</strong>
+                                                                                            <%= animals[j].survivalMethod
+                                                                                                %>
+                                                                                        </p>
+
+                                                                                        <p>
+                                                                                            <strong>About:</strong>
+                                                                                            <%= animals[j].description
+                                                                                                %>
+                                                                                        </p>
+
+                                                                                    </div>
+
+                                                                                    <div class="animal-actions">
+
+                                                                                        <a
+                                                                                            href="/animals/<%= animals[j]._id %>/edit">
+                                                                                            Edit
+                                                                                        </a>
+
+                                                                                        <form
+                                                                                            action="/animals/<%= animals[j]._id %>/delete"
+                                                                                            method="POST"
+                                                                                            onsubmit="return confirm('Are you sure you want to delete this animal?');">
+
+                                                                                            <button
+                                                                                                type="submit">Delete</button>
+
+                                                                                        </form>
+
+                                                                                    </div>
+
+                                                                                </div>
+
+                                                                            </article>
+
+                                                                            <% } %>
+
+                                                                    </section>
+
+                                                                </div>
 
                                                                 <% } %>
 
-                                                        </section>
+                                                    </div>
+
+                                                </div>
+
+                                                <!-- contains the carousel navigation controls -->
+                                                <div class="carousel-navigation">
+
+                                                    <button class="carousel-arrow" id="previous-slide" type="button"
+                                                        aria-label="Previous slide">
+
+                                                        &#10094;
+
+                                                    </button>
+
+                                                    <div class="carousel-dots">
+
+                                                        <% for (var i=0; i < slideCount; i++) { %>
+
+                                                            <button class="carousel-dot" type="button"
+                                                                data-slide="<%= i %>"
+                                                                aria-label="Go to slide <%= i + 1 %>"
+                                                                aria-current="<%= i === 0 ? 'true' : 'false' %>">
+                                                            </button>
+
+                                                            <% } %>
 
                                                     </div>
 
-                                                    <% } %>
+                                                    <button class="carousel-arrow" id="next-slide" type="button"
+                                                        aria-label="Next slide">
 
-                                        </div>
+                                                        &#10095;
 
-                                    </div>
+                                                    </button>
 
-                                    <!-- contains the carousel navigation controls -->
-                                    <div class="carousel-navigation">
+                                                </div>
 
-                                        <button class="carousel-arrow" id="previous-slide" type="button"
-                                            aria-label="Previous slide">
+                                            </section>
 
-                                            &#10094;
-
-                                        </button>
-
-                                        <div class="carousel-dots">
-
-                                            <% for (var i=0; i < slideCount; i++) { %>
-
-                                                <button class="carousel-dot" type="button" data-slide="<%= i %>"
-                                                    aria-label="Go to slide <%= i + 1 %>"
-                                                    aria-current="<%= i === 0 ? 'true' : 'false' %>">
-                                                </button>
-
-                                                <% } %>
-
-                                        </div>
-
-                                        <button class="carousel-arrow" id="next-slide" type="button"
-                                            aria-label="Next slide">
-
-                                            &#10095;
-
-                                        </button>
-
-                                    </div>
-
-                                </section>
-
-                                <% } %>
+                                            <% } %>
 
             </main>
 
