@@ -2,13 +2,13 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-// checks that a value contains letters, spaces, apostrophes or hyphens
-const lettersOnly = /^[\p{L}\p{M}][\p{L}\p{M}\s'-]*$/u;
+// checks that a value contains letters, spaces or hyphens
+const lettersOnly = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'-]*$/;
 
-// creates schema for the animals
+// creates the schema for animals
 const animalSchema = new Schema({
 
-    // stores the common name of the animal
+    // stores the animal's common name
     name: {
         type: String,
         required: [true, "Animal name is required"],
@@ -18,7 +18,7 @@ const animalSchema = new Schema({
         match: [lettersOnly, "Animal name must contain letters only"]
     },
 
-    // stores the scientific name of the animal
+    // stores the animal's scientific name
     scientificName: {
         type: String,
         required: [true, "Scientific name is required"],
@@ -28,7 +28,7 @@ const animalSchema = new Schema({
         match: [lettersOnly, "Scientific name must contain letters only"]
     },
 
-    // stores the type of animal, for example mammal or fish
+    // stores the animal type
     animalType: {
         type: String,
         required: [true, "Animal type is required"],
@@ -38,7 +38,7 @@ const animalSchema = new Schema({
         match: [lettersOnly, "Animal type must contain letters only"]
     },
 
-    // stores the environment where the animal lives
+    // stores where the animal lives
     habitat: {
         type: String,
         required: [true, "Habitat is required"],
@@ -48,7 +48,7 @@ const animalSchema = new Schema({
         match: [lettersOnly, "Habitat must contain letters only"]
     },
 
-    // explains the animal's survival method
+    // stores how the animal survives
     survivalMethod: {
         type: String,
         required: [true, "Survival method is required"],
@@ -57,7 +57,7 @@ const animalSchema = new Schema({
         maxlength: 1000
     },
 
-    // stores a description of the animal
+    // stores the animal description
     description: {
         type: String,
         required: [true, "Description is required"],
@@ -66,7 +66,7 @@ const animalSchema = new Schema({
         maxlength: 1500
     },
 
-    // stores the path to the animal's image
+    // stores the animal image URL or path
     image: {
         type: String,
         required: [true, "Image is required"],
@@ -80,11 +80,11 @@ const animalSchema = new Schema({
         }
     }
 
-    // automatically records when an animal is created or updated
+// adds createdAt and updatedAt automatically
 }, { timestamps: true });
 
-// creates the animal model using the schema
+// creates the Animal model
 const Animal = mongoose.model("Animal", animalSchema);
 
-// exports the model so it can be used in other files
+// makes the model available to app.js
 module.exports = Animal;

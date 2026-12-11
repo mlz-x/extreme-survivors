@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -13,7 +14,7 @@ const PORT = process.env.PORT || 3000;
 // gets the mongodb connection string
 const dbURI = process.env.MONGODB_URI;
 
-// checks whether the database connection string exists
+// checks whether the DB connection string exists
 if (!dbURI) {
     console.error("MONGODB_URI is missing from the .env file");
     process.exit(1);
@@ -62,10 +63,10 @@ app.get("/stats", async (req, res) => {
 
     try {
 
-        // counts all animals in the database
+        // counts all animals in the DB
         const totalAnimals = await Animal.countDocuments();
 
-        // displays the statistics page and passes the total animal count
+        // displays the statistics page
         res.render("stats", {
             title: "Statistics",
             totalAnimals: totalAnimals
@@ -91,12 +92,15 @@ app.get("/api/animals/stats", async (req, res) => {
 
     try {
 
+        // sets the default period
         let period = "month";
 
+        // checks whether the selected period is valid
         if (PERIODS.includes(req.query.period)) {
             period = req.query.period;
         }
 
+        // groups animals by the selected time period
         const counts = await Animal.aggregate([
 
             {
@@ -139,9 +143,10 @@ app.get("/api/animals/stats", async (req, res) => {
 
         ]);
 
+        // sends the results to the browser
         res.json({
-            period,
-            counts
+            period: period,
+            counts: counts
         });
 
     } catch (error) {
@@ -215,7 +220,7 @@ app.get("/", async (req, res) => {
 
         } else if (selectedType === "other") {
 
-            // finds animal types that do not match the main categories
+            // finds animal types outside the main categories
             conditions.push({
 
                 animalType: {
@@ -243,7 +248,7 @@ app.get("/", async (req, res) => {
         // uses the selected sorting option
         const sortOrder = sortOptions[selectedSort] || sortOptions.name;
 
-        // retrieves the matching animals from mongodb
+        // retrieves the matching animals from MongoDB
         const animals = await Animal.find(animalQuery).sort(sortOrder);
 
         // counts all animals, regardless of the current filters
@@ -261,7 +266,7 @@ app.get("/", async (req, res) => {
         // gets the appropriate success message
         const successMessage = successMessages[req.query.success] || null;
 
-        // loads the homepage and passes the animal records and search options to ejs
+        // loads the homepage and passes the animal records
         res.render("index", {
 
             title: "Home",
@@ -299,7 +304,7 @@ app.get("/create", (req, res) => {
 });
 
 
-// saves a new animal to mongodb
+// saves a new animal to MongoDB
 app.post("/create", async (req, res) => {
 
     try {
@@ -317,7 +322,7 @@ app.post("/create", async (req, res) => {
 
         });
 
-        // saves the animal to mongodb
+        // saves the animal to MongoDB
         await animal.save();
 
         // returns to the homepage with a success message
@@ -454,7 +459,7 @@ app.post("/animals/:id/edit", async (req, res) => {
 });
 
 
-// deletes an animal from mongodb
+// deletes an animal from MongoDB
 app.post("/animals/:id/delete", async (req, res) => {
 
     try {
@@ -490,151 +495,119 @@ app.get("/api/animals/category-stats", async (req, res) => {
 
     try {
 
-        const results = await Animal.aggregate([
+        // retrieves all animals from the DB
+        const animals = await Animal.find();
 
-            {
-                $facet: {
+        // stores the animal type categories
+        const typeCounts = [];
 
-                    // groups animals by type
-                    typeCounts: [
+        // stores the habitat categories
+        const habitatCounts = [];
 
-                        {
-                            $group: {
-                                _id: {
-                                    $switch: {
+        // loops through each animal
+        for (let i = 0; i < animals.length; i++) {
 
-                                        branches: [
+            // gets the animal type in lowercase
+            const animalType = animals[i].animalType.toLowerCase();
 
-                                            {
-                                                case: {
-                                                    $regexMatch: {
-                                                        input: { $toLower: "$animalType" },
-                                                        regex: "invertebrate"
-                                                    }
-                                                },
-                                                then: "Invertebrates"
-                                            },
+            // gets the habitat in lowercase
+            const habitat = animals[i].habitat.toLowerCase();
 
-                                            {
-                                                case: {
-                                                    $regexMatch: {
-                                                        input: { $toLower: "$animalType" },
-                                                        regex: "mammal"
-                                                    }
-                                                },
-                                                then: "Mammals"
-                                            },
+            // sets the default animal category
+            let type = "Other";
 
-                                            {
-                                                case: {
-                                                    $regexMatch: {
-                                                        input: { $toLower: "$animalType" },
-                                                        regex: "fish"
-                                                    }
-                                                },
-                                                then: "Fish"
-                                            },
-
-                                            {
-                                                case: {
-                                                    $regexMatch: {
-                                                        input: { $toLower: "$animalType" },
-                                                        regex: "amphibian"
-                                                    }
-                                                },
-                                                then: "Amphibians"
-                                            }
-
-                                        ],
-
-                                        default: "Other"
-
-                                    }
-                                },
-
-                                count: { $sum: 1 }
-
-                            }
-                        },
-
-                        {
-                            $sort: {
-                                count: -1
-                            }
-                        }
-
-                    ],
-
-                    // groups animals by habitat
-                    habitatCounts: [
-
-                        {
-                            $group: {
-                                _id: {
-                                    $switch: {
-
-                                        branches: [
-
-                                            {
-                                                case: {
-                                                    $regexMatch: {
-                                                        input: { $toLower: "$habitat" },
-                                                        regex: "desert"
-                                                    }
-                                                },
-                                                then: "Desert"
-                                            },
-
-                                            {
-                                                case: {
-                                                    $regexMatch: {
-                                                        input: { $toLower: "$habitat" },
-                                                        regex: "ocean|sea|marine"
-                                                    }
-                                                },
-                                                then: "Ocean"
-                                            },
-
-                                            {
-                                                case: {
-                                                    $regexMatch: {
-                                                        input: { $toLower: "$habitat" },
-                                                        regex: "polar|antarctic|arctic|ice"
-                                                    }
-                                                },
-                                                then: "Polar"
-                                            }
-
-                                        ],
-
-                                        default: "Other"
-
-                                    }
-                                },
-
-                                count: { $sum: 1 }
-
-                            }
-                        },
-
-                        {
-                            $sort: {
-                                count: -1
-                            }
-                        }
-
-                    ]
-
-                }
+            // checks which animal type category it belongs to
+            if (animalType.includes("invertebrate")) {
+                type = "Invertebrates";
+            } else if (animalType.includes("mammal")) {
+                type = "Mammals";
+            } else if (animalType.includes("fish")) {
+                type = "Fish";
+            } else if (animalType.includes("amphibian")) {
+                type = "Amphibians";
             }
 
-        ]);
+            // sets the default habitat category
+            let habitatType = "Other";
 
+            // checks which habitat category it belongs to
+            if (habitat.includes("desert")) {
+                habitatType = "Desert";
+            } else if (
+                habitat.includes("ocean") ||
+                habitat.includes("sea") ||
+                habitat.includes("marine")
+            ) {
+                habitatType = "Ocean";
+            } else if (
+                habitat.includes("polar") ||
+                habitat.includes("antarctic") ||
+                habitat.includes("arctic") ||
+                habitat.includes("ice")
+            ) {
+                habitatType = "Polar";
+            }
+
+            // checks whether the animal type is already in the results
+            let typeFound = false;
+
+            for (let j = 0; j < typeCounts.length; j++) {
+
+                if (typeCounts[j]._id === type) {
+                    typeCounts[j].count++;
+                    typeFound = true;
+                }
+
+            }
+
+            // adds a new animal type if it has not been found
+            if (typeFound === false) {
+
+                typeCounts.push({
+                    _id: type,
+                    count: 1
+                });
+
+            }
+
+            // checks whether the habitat is already in the results
+            let habitatFound = false;
+
+            for (let j = 0; j < habitatCounts.length; j++) {
+
+                if (habitatCounts[j]._id === habitatType) {
+                    habitatCounts[j].count++;
+                    habitatFound = true;
+                }
+
+            }
+
+            // adds a new habitat if it has not been found
+            if (habitatFound === false) {
+
+                habitatCounts.push({
+                    _id: habitatType,
+                    count: 1
+                });
+
+            }
+
+        }
+
+        // sorts animal types by their count
+        typeCounts.sort(function (a, b) {
+            return b.count - a.count;
+        });
+
+        // sorts habitats by their count
+        habitatCounts.sort(function (a, b) {
+            return b.count - a.count;
+        });
+
+        // sends the results to the browser
         res.json({
-
-            typeCounts: results[0].typeCounts,
-            habitatCounts: results[0].habitatCounts
-
+            typeCounts: typeCounts,
+            habitatCounts: habitatCounts
         });
 
     } catch (error) {
@@ -660,7 +633,7 @@ app.use((req, res) => {
 });
 
 
-// connects to the mongodb database
+// connects to the MongoDB database
 mongoose.connect(dbURI)
 
     .then(() => {
