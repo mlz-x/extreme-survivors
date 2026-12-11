@@ -26,23 +26,25 @@
 
                                 <label for="name">Animal Name</label>
                                 <input type="text" id="name" name="name" value="<%= animal.name || '' %>"
-                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
-                                    maxlength="80" required>
+                                    pattern="\p{L}[\p{L}\p{M} '-]*" title="Use letters, spaces, apostrophes or hyphens."
+                                    minlength="2" maxlength="80" required>
 
                                 <label for="scientificName">Scientific Name</label>
                                 <input type="text" id="scientificName" name="scientificName"
-                                    value="<%= animal.scientificName || '' %>" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*"
-                                    title="Please use letters only." minlength="2" maxlength="120" required>
+                                    value="<%= animal.scientificName || '' %>" pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Use letters, spaces, apostrophes or hyphens." minlength="2" maxlength="120"
+                                    required>
 
                                 <label for="animalType">Animal Type</label>
                                 <input type="text" id="animalType" name="animalType"
-                                    value="<%= animal.animalType || '' %>" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*"
-                                    title="Please use letters only." minlength="2" maxlength="50" required>
+                                    value="<%= animal.animalType || '' %>" pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Use letters, spaces, apostrophes or hyphens." minlength="2" maxlength="50"
+                                    required>
 
                                 <label for="habitat">Habitat</label>
                                 <input type="text" id="habitat" name="habitat" value="<%= animal.habitat || '' %>"
-                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
-                                    maxlength="100" required>
+                                    pattern="\p{L}[\p{L}\p{M} '-]*" title="Use letters, spaces, apostrophes or hyphens."
+                                    minlength="2" maxlength="100" required>
 
                                 <label for="survivalMethod">Survival Method</label>
                                 <textarea id="survivalMethod" name="survivalMethod" minlength="10" maxlength="1000"

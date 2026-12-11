@@ -27,25 +27,29 @@
                                 <label for="name">Animal Name</label>
                                 <input type="text" id="name" name="name"
                                     value="<%= (typeof animal !== 'undefined' && animal.name) ? animal.name : '' %>"
-                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
                                     maxlength="80" required>
 
                                 <label for="scientificName">Scientific Name</label>
                                 <input type="text" id="scientificName" name="scientificName"
                                     value="<%= (typeof animal !== 'undefined' && animal.scientificName) ? animal.scientificName : '' %>"
-                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
                                     maxlength="120" required>
 
                                 <label for="animalType">Animal Type</label>
                                 <input type="text" id="animalType" name="animalType"
                                     value="<%= (typeof animal !== 'undefined' && animal.animalType) ? animal.animalType : '' %>"
-                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
                                     maxlength="50" required>
 
                                 <label for="habitat">Habitat</label>
                                 <input type="text" id="habitat" name="habitat"
                                     value="<%= (typeof animal !== 'undefined' && animal.habitat) ? animal.habitat : '' %>"
-                                    pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '-]*" title="Please use letters only." minlength="2"
+                                    pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
                                     maxlength="100" required>
 
                                 <label for="survivalMethod">Survival Method</label>

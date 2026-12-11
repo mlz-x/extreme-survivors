@@ -2,8 +2,8 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-// checks that a value contains letters, spaces or hyphens
-const lettersOnly = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'-]*$/;
+// checks that a value starts with a letter and only uses letters, spaces or hyphens
+const lettersOnly = /^[\p{L}\p{M}][\p{L}\p{M}\s'-]*$/u;
 
 // creates the schema for animals
 const animalSchema = new Schema({

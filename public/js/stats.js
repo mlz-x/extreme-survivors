@@ -122,7 +122,14 @@ async function loadStats(period) {
 
         if (counts.length === 0) {
 
-            statusEl.textContent = "No animals have been added yet.";
+            // clears the previous chart if this period has no results
+            if (postsChart) {
+                postsChart.data.labels = [];
+                postsChart.data.datasets[0].data = [];
+                postsChart.update();
+            }
+
+            statusEl.textContent = "No animals have been added for this period.";
             return;
         }
 

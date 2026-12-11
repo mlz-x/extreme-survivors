@@ -58,6 +58,14 @@ function escapeRegex(value) {
 }
 
 
+// checks whether an animal ID has the correct MongoDB format
+function isValidAnimalId(id) {
+
+    return /^[0-9a-fA-F]{24}$/.test(id);
+
+}
+
+
 // displays the statistics page
 app.get("/stats", async (req, res) => {
 
@@ -349,6 +357,15 @@ app.post("/create", async (req, res) => {
 // displays the edit form for an animal
 app.get("/animals/:id/edit", async (req, res) => {
 
+    // checks whether the ID is valid before querying MongoDB
+    if (!isValidAnimalId(req.params.id)) {
+
+        return res.status(404).render("404", {
+            title: "Page Not Found"
+        });
+
+    }
+
     try {
 
         // finds the animal using its ID
@@ -387,6 +404,15 @@ app.get("/animals/:id/edit", async (req, res) => {
 
 // updates an animal after the edit form is submitted
 app.post("/animals/:id/edit", async (req, res) => {
+
+    // checks whether the ID is valid before querying MongoDB
+    if (!isValidAnimalId(req.params.id)) {
+
+        return res.status(404).render("404", {
+            title: "Page Not Found"
+        });
+
+    }
 
     try {
 
@@ -462,6 +488,15 @@ app.post("/animals/:id/edit", async (req, res) => {
 // deletes an animal from MongoDB
 app.post("/animals/:id/delete", async (req, res) => {
 
+    // checks whether the ID is valid before querying MongoDB
+    if (!isValidAnimalId(req.params.id)) {
+
+        return res.status(404).render("404", {
+            title: "Page Not Found"
+        });
+
+    }
+
     try {
 
         // finds the animal using its ID and deletes it
@@ -495,28 +530,55 @@ app.get("/api/animals/category-stats", async (req, res) => {
 
     try {
 
-        // retrieves all animals from the DB
-        const animals = await Animal.find();
+        // counts animals by their animal type in MongoDB
+        const typeResults = await Animal.aggregate([
 
-        // stores the animal type categories
+            {
+                $group: {
+                    _id: "$animalType",
+                    count: { $sum: 1 }
+                }
+            },
+
+            {
+                $sort: {
+                    count: -1
+                }
+            }
+
+        ]);
+
+        // counts animals by their habitat in MongoDB
+        const habitatResults = await Animal.aggregate([
+
+            {
+                $group: {
+                    _id: "$habitat",
+                    count: { $sum: 1 }
+                }
+            },
+
+            {
+                $sort: {
+                    count: -1
+                }
+            }
+
+        ]);
+
+        // stores the animal type categories for the charts
         const typeCounts = [];
 
-        // stores the habitat categories
+        // stores the habitat categories for the charts
         const habitatCounts = [];
 
-        // loops through each animal
-        for (let i = 0; i < animals.length; i++) {
+        // combines the animal types into the main categories
+        for (let i = 0; i < typeResults.length; i++) {
 
-            // gets the animal type in lowercase
-            const animalType = animals[i].animalType.toLowerCase();
+            const animalType = typeResults[i]._id.toLowerCase();
 
-            // gets the habitat in lowercase
-            const habitat = animals[i].habitat.toLowerCase();
-
-            // sets the default animal category
             let type = "Other";
 
-            // checks which animal type category it belongs to
             if (animalType.includes("invertebrate")) {
                 type = "Invertebrates";
             } else if (animalType.includes("mammal")) {
@@ -527,10 +589,37 @@ app.get("/api/animals/category-stats", async (req, res) => {
                 type = "Amphibians";
             }
 
-            // sets the default habitat category
+            // checks whether this category is already in the results
+            let typeFound = false;
+
+            for (let j = 0; j < typeCounts.length; j++) {
+
+                if (typeCounts[j]._id === type) {
+                    typeCounts[j].count += typeResults[i].count;
+                    typeFound = true;
+                }
+
+            }
+
+            // adds a new category if it has not been found
+            if (typeFound === false) {
+
+                typeCounts.push({
+                    _id: type,
+                    count: typeResults[i].count
+                });
+
+            }
+
+        }
+
+        // combines habitats into the main categories
+        for (let i = 0; i < habitatResults.length; i++) {
+
+            const habitat = habitatResults[i]._id.toLowerCase();
+
             let habitatType = "Other";
 
-            // checks which habitat category it belongs to
             if (habitat.includes("desert")) {
                 habitatType = "Desert";
             } else if (
@@ -548,35 +637,13 @@ app.get("/api/animals/category-stats", async (req, res) => {
                 habitatType = "Polar";
             }
 
-            // checks whether the animal type is already in the results
-            let typeFound = false;
-
-            for (let j = 0; j < typeCounts.length; j++) {
-
-                if (typeCounts[j]._id === type) {
-                    typeCounts[j].count++;
-                    typeFound = true;
-                }
-
-            }
-
-            // adds a new animal type if it has not been found
-            if (typeFound === false) {
-
-                typeCounts.push({
-                    _id: type,
-                    count: 1
-                });
-
-            }
-
-            // checks whether the habitat is already in the results
+            // checks whether this habitat category is already in the results
             let habitatFound = false;
 
             for (let j = 0; j < habitatCounts.length; j++) {
 
                 if (habitatCounts[j]._id === habitatType) {
-                    habitatCounts[j].count++;
+                    habitatCounts[j].count += habitatResults[i].count;
                     habitatFound = true;
                 }
 
@@ -587,19 +654,18 @@ app.get("/api/animals/category-stats", async (req, res) => {
 
                 habitatCounts.push({
                     _id: habitatType,
-                    count: 1
+                    count: habitatResults[i].count
                 });
 
             }
 
         }
 
-        // sorts animal types by their count
+        // sorts the categories by their count
         typeCounts.sort(function (a, b) {
             return b.count - a.count;
         });
 
-        // sorts habitats by their count
         habitatCounts.sort(function (a, b) {
             return b.count - a.count;
         });
