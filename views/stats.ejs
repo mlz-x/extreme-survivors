@@ -1,90 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<!-- includes the shared head section and sets the page title -->
 <%- include("partials/head", { title: title }) %>
-
     <body>
-
+        <!-- includes the website navigation -->
         <%- include("partials/nav") %>
 
+            <!-- main statistics page container -->
             <main class="stats">
 
+                <!-- heading for the statistics page -->
                 <h2>Animal Statistics</h2>
 
+                <!-- short introduction to the statistics -->
                 <p>Explore statistics from the Extreme Survivors animal archive.</p>
 
                 <!-- displays the total number of animals in the archive -->
                 <section class="summary-card">
-
+                    <!-- heading for the total animal count -->
                     <h3>Total Animals</h3>
 
+                    <!-- displays the total count passed from Express -->
                     <p class="summary-number">
                         <%= totalAnimals %>
                     </p>
 
+                    <!-- explains what the number represents -->
                     <p class="summary-description">
                         Animals currently stored in the archive
                     </p>
-
                 </section>
 
-                <!-- Animals added over time -->
+                <!-- chart showing animals added over time -->
                 <section class="chart-card">
-
                     <h3>Animals Added to the Archive</h3>
 
+                    <!-- label for the time period dropdown -->
                     <label for="period">Group animals by:</label>
 
+                    <!-- allows the visitor to select how the data is grouped -->
                     <select id="period">
+                        <!-- groups the animals by day -->
                         <option value="day">Day</option>
+                        <!-- groups the animals by week -->
                         <option value="week">Week</option>
+                        <!-- selects month as the default option -->
                         <option value="month" selected>Month</option>
                     </select>
 
+                    <!-- displays loading messages or chart errors -->
                     <p id="status" role="status"></p>
 
+                    <!-- container controlling the chart dimensions -->
                     <div class="chart-box">
+                        <!-- canvas where the animals added chart is drawn -->
                         <canvas id="postsChart"></canvas>
                     </div>
-
                 </section>
 
                 <!-- displays the two category charts side by side -->
                 <div class="category-charts">
-
-                    <!-- Animals by type -->
+                    <!-- chart showing the different animal types -->
                     <section class="chart-card">
-
                         <h3>Animals by Type</h3>
 
+                        <!-- explains what the pie chart displays -->
                         <p>Distribution of animals across different animal categories.</p>
 
+                        <!-- container controlling the pie chart dimensions -->
                         <div class="chart-box pie-chart">
+                            <!-- canvas where the animal type pie chart is drawn -->
                             <canvas id="typeChart"></canvas>
                         </div>
-
                     </section>
 
-                    <!-- Animals by habitat -->
+                    <!-- chart showing the different animal habitats -->
                     <section class="chart-card">
-
                         <h3>Animals by Habitat</h3>
 
+                        <!-- explains what the habitat chart displays -->
                         <p>Number of animals found in different habitats.</p>
 
+                        <!-- container controlling the chart dimensions -->
                         <div class="chart-box">
+                            <!-- canvas where the habitat bar chart is drawn -->
                             <canvas id="habitatChart"></canvas>
                         </div>
-
                     </section>
-
                 </div>
-
             </main>
 
+            <!-- loads the Chart.js library used to create the charts -->
             <script src="/vendor/chart.js/chart.umd.min.js"></script>
-            <script src="/js/stats.js"></script>
 
+            <!-- loads the JavaScript that retrieves and displays statistics -->
+            <script src="/js/stats.js"></script>
     </body>
 
 </html>

@@ -1,30 +1,41 @@
-
+// loads the settings from the .env file
 require("dotenv").config();
 
+// imports mongoose to connect to MongoDB
 const mongoose = require("mongoose");
+
+// imports the Animal model so records can be inserted
 const Animal = require("../models/animal");
 
-// adds the animal records to the database
+// function used to add the sample animals to the DB
 async function seedAnimals() {
-
-    // connects to the mongodb database
+    // connects to MongoDB using the connection string
     await mongoose.connect(process.env.MONGODB_URI);
 
+    // confirms that the connection was successful
     console.log("Connected to MongoDB");
 
-    // stores the information for each animal
+    // array containing the sample animal records
     const animals = [
-
+        // first record
         {
+            // common name of the animal
             name: "Tardigrade",
+            // scientific name of the animal
             scientificName: "Ramazzottius varieornatus",
+            // category used for the animal type
             animalType: "Microscopic invertebrate",
+            // describes where the animal normally lives
             habitat: "Moss, lichen and freshwater environments",
+            // explains how the animal survives
             survivalMethod: "Cryptobiosis",
+            // gives some background information about the animal
             description: "Tardigrades are microscopic animals known for their ability to survive extreme environmental conditions. When their surroundings become unsuitable, they can enter a dormant state called cryptobiosis. During this process, they lose most of their body water and greatly reduce their metabolic activity.",
+            // path to the animal image in the public folder
             image: "/images/tardigrade.jpg"
         },
 
+        // second record
         {
             name: "Pompeii worm",
             scientificName: "Alvinella pompejana",
@@ -35,6 +46,7 @@ async function seedAnimals() {
             image: "/images/pompeii-worm.jpg"
         },
 
+        // third record
         {
             name: "Antarctic icefish",
             scientificName: "Chionodraco rastrospinosus",
@@ -45,6 +57,7 @@ async function seedAnimals() {
             image: "/images/antarctic-icefish.jpg"
         },
 
+        // fourth record
         {
             name: "Saharan silver ant",
             scientificName: "Cataglyphis bombycina",
@@ -55,6 +68,7 @@ async function seedAnimals() {
             image: "/images/saharan-silver-ant.jpg"
         },
 
+        // fifth record
         {
             name: "Wood frog",
             scientificName: "Lithobates sylvaticus",
@@ -65,6 +79,7 @@ async function seedAnimals() {
             image: "/images/wood-frog.jpg"
         },
 
+        // sixth record
         {
             name: "Naked mole-rat",
             scientificName: "Heterocephalus glaber",
@@ -75,6 +90,7 @@ async function seedAnimals() {
             image: "/images/naked-mole-rat.jpg"
         },
 
+        // seventh record
         {
             name: "African lungfish",
             scientificName: "Protopterus annectens",
@@ -85,6 +101,7 @@ async function seedAnimals() {
             image: "/images/african-lungfish.jpg"
         },
 
+        // eighth record
         {
             name: "Himalayan jumping spider",
             scientificName: "Euophrys omnisuperstes",
@@ -95,6 +112,7 @@ async function seedAnimals() {
             image: "/images/himalayan-jumping-spider.jpg"
         },
 
+        // ninth record
         {
             name: "Arctic ground squirrel",
             scientificName: "Urocitellus parryii",
@@ -105,6 +123,7 @@ async function seedAnimals() {
             image: "/images/arctic-ground-squirrel.jpg"
         },
 
+        // tenth record
         {
             name: "Weddell seal",
             scientificName: "Leptonychotes weddellii",
@@ -116,15 +135,16 @@ async function seedAnimals() {
         }
 
     ];
-
-    // inserts all ten animals into the database
+    // inserts all the animal records into MongoDB
     const result = await Animal.insertMany(animals);
 
+    // displays how many records were added in the console
     console.log(`${result.length} animals inserted successfully`);
 
 }
-
-// runs the function and disconnects from mongodb when finished
+// runs the function that adds the animals
 seedAnimals()
+    // catches and displays any errors during seeding
     .catch(error => console.log("Seeding error:", error))
+    // disconnects from MongoDB when the operation finishes
     .finally(() => mongoose.disconnect());

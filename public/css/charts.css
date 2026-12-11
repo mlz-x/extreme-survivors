@@ -1,137 +1,267 @@
-/* styles the statistics page */
+/* styles the main statistics page */
 .stats {
+
+    /* limits how wide the content can become */
     max-width: 1200px;
+
+    /* centres the page horizontally */
     margin: 40px auto;
+
+    /* adds space inside the page */
     padding: 20px;
+
+    /* centres the text */
     text-align: center;
 }
 
-/* styles the main heading */
+
+/* styles the main statistics heading */
 .stats h2 {
+
+    /* sets the heading colour */
     color: #34483B;
+
+    /* changes the heading size */
     font-size: 36px;
+
+    /* adds space below the heading */
     margin-bottom: 15px;
 }
 
-/* styles the total animals summary card */
+
+/* styles the card showing the total number of animals */
 .summary-card {
+
+    /* sets the card background to white */
     background-color: #FFFFFF;
+
+    /* adds a border around the card */
     border: 1px solid #82977D;
+
+    /* rounds the corners */
     border-radius: 12px;
+
+    /* adds space inside the card */
     padding: 25px;
+
+    /* limits the card width */
     max-width: 350px;
+
+    /* centres the card and adds space above and below */
     margin: 30px auto;
 }
 
-/* styles the summary card heading */
+
+/* styles the heading inside the summary card */
 .summary-card h3 {
+
+    /* sets the heading colour */
     color: #34483B;
+
+    /* sets the heading size */
     font-size: 18px;
+
+    /* adds space below the heading */
     margin-bottom: 10px;
 }
 
-/* highlights the total animal count */
+
+/* styles the number displayed in the summary card */
 .summary-number {
+
+    /* uses the green colour from the site theme */
     color: #82977D;
+
+    /* makes the number larger */
     font-size: 54px;
+
+    /* makes the number bold */
     font-weight: bold;
+
+    /* controls the space around the number */
     line-height: 1.2;
 }
 
-/* styles the summary card description */
+
+/* styles the text below the total number */
 .summary-description {
+
+    /* sets the text colour */
     color: #34483B;
+
+    /* sets the description size */
     font-size: 14px;
+
+    /* adds space above the description */
     margin-top: 10px;
 }
 
-/* displays the category charts side by side */
+
+/* displays the category charts beside each other */
 .category-charts {
+
+    /* uses CSS grid for the chart layout */
     display: grid;
+
+    /* creates two equal columns */
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    /* adds space between the charts */
     gap: 25px;
+
+    /* keeps the chart cards the same height */
     align-items: stretch;
 }
 
-/* styles chart cards */
+
+/* styles the individual chart cards */
 .chart-card {
+
+    /* sets the card background to white */
     background-color: #FFFFFF;
+
+    /* adds a light border */
     border: 1px solid #DCE8E5;
+
+    /* rounds the card corners */
     border-radius: 12px;
+
+    /* adds space inside each card */
     padding: 25px;
+
+    /* adds space above and below each card */
     margin: 30px 0;
+
+    /* allows the grid item to shrink if needed */
     min-width: 0;
 }
 
-/* styles chart headings */
+
+/* styles headings inside the chart cards */
 .chart-card h3 {
+
+    /* sets the heading colour */
     color: #34483B;
+
+    /* changes the heading size */
     font-size: 23px;
+
+    /* adds space below the heading */
     margin-bottom: 15px;
 }
 
-/* styles chart descriptions */
+
+/* styles paragraph text inside chart cards */
 .chart-card p {
+
+    /* sets the paragraph colour */
     color: #34483B;
 }
 
-/* styles the period selector */
+
+/* styles the dropdown used to select the chart period */
 #period {
+
+    /* adds space inside the dropdown */
     padding: 8px 12px;
+
+    /* adds space around the dropdown */
     margin: 15px 0;
+
+    /* adds a border */
     border: 1px solid #82977D;
+
+    /* rounds the dropdown corners */
     border-radius: 5px;
+
+    /* sets the dropdown background */
     background-color: #FFFFFF;
+
+    /* sets the dropdown text colour */
     color: #34483B;
+
+    /* sets the text size */
     font-size: 15px;
 }
 
-/* styles the status message */
+
+/* styles the message shown when loading chart data */
 #status {
+
+    /* sets the status message colour */
     color: #82977D;
+
+    /* sets the message size */
     font-size: 16px;
+
+    /* adds space around the message */
     margin: 15px 0;
+
+    /* reserves space so the layout does not jump */
     min-height: 24px;
 }
 
-/* controls chart dimensions */
+
+/* controls the size of the chart containers */
 .chart-box {
+
+    /* allows the chart to be positioned inside this box */
     position: relative;
+
+    /* sets the chart height */
     height: 350px;
+
+    /* makes the chart use the full available width */
     width: 100%;
+
+    /* centres the chart and adds vertical space */
     margin: 20px auto;
 }
 
-/* controls pie chart dimensions */
+
+/* controls the size of the pie chart */
 .pie-chart {
+
+    /* stops the pie chart becoming too wide */
     max-width: 550px;
+
+    /* sets the pie chart height */
     height: 350px;
 }
 
-/* responsive layout */
+
+/* changes the layout for smaller screens */
 @media (max-width: 768px) {
 
+    /* reduces the space around the statistics page */
     .stats {
         padding: 10px;
     }
 
+    /* makes the heading smaller on mobile */
     .stats h2 {
         font-size: 28px;
     }
 
+    /* places the category charts in one column */
     .category-charts {
         grid-template-columns: 1fr;
+
+        /* removes the gap used on desktop */
         gap: 0;
     }
 
+    /* reduces the padding inside chart cards */
     .chart-card {
         padding: 15px;
     }
 
+    /* reduces chart height on smaller screens */
     .chart-box {
         height: 300px;
     }
 
+    /* allows the summary card to use the available width */
     .summary-card {
         max-width: 100%;
     }

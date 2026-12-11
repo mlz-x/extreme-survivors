@@ -1,281 +1,508 @@
-
 * {
+    /* removes default browser spacing */
     margin: 0;
     padding: 0;
+
+    /* includes padding and borders in the element width */
     box-sizing: border-box;
 }
 
+/* main settings for the whole webpage */
 body {
+    /* sets the font used across the site */
     font-family: Arial, Helvetica, sans-serif;
+
+    /* sets the page background colour */
     background-color: #E7E4D9;
+
+    /* sets the default text colour */
     color: #34483B;
+
+    /* controls the space between lines */
     line-height: 1.6;
+
+    /* makes sure the page fills the screen height */
     min-height: 100vh;
+
+    /* uses flexbox to arrange the page sections */
     display: flex;
+
+    /* places the sections vertically */
     flex-direction: column;
 }
 
+/* controls the main content area */
 main {
+    /* uses most of the available screen width */
     width: 90%;
+
+    /* stops the content becoming too wide */
     max-width: 1400px;
+
+    /* centres the main content */
     margin: 0 auto;
+
+    /* adds space above and below the content */
     padding: 40px 0;
+
+    /* allows main to fill available vertical space */
     flex: 1;
 }
 
-/* Header and navigation */
-
+/* styles the page header */
 header {
+    /* sets the header background colour */
     background-color: #DCE8E5;
+
+    /* adds a line below the header */
     border-bottom: 1px solid #A9C9D8;
 }
 
+/* controls the navigation list */
 nav ul {
+    /* uses a grid for the navigation links */
     display: grid;
+
+    /* creates three equal columns */
     grid-template-columns: 1fr 1fr 1fr;
+
+    /* centres the links vertically */
     align-items: center;
+
+    /* removes the default bullet points */
     list-style: none;
+
+    /* limits the navigation width */
     max-width: 1400px;
+
+    /* centres the navigation */
     margin: 0 auto;
+
+    /* adds space inside the navigation */
     padding: 15px 30px;
 }
 
+/* styles the navigation links */
 nav a {
+    /* sets the link colour */
     color: #34483B;
+
+    /* removes the underline */
     text-decoration: none;
+
+    /* sets the link text size */
     font-size: 16px;
+
+    /* makes the links bold */
     font-weight: bold;
 }
 
+/* centres the second navigation item */
 nav li:nth-child(2) {
     text-align: center;
 }
 
+/* moves the third navigation item to the right */
 nav li:nth-child(3) {
     text-align: right;
 }
 
+/* makes the middle navigation link slightly bigger */
 nav li:nth-child(2) a {
     font-size: 18px;
 }
 
-/* Introduction */
-
+/* INTRODUCTION */
+/* styles the introduction section */
 .introduction {
+    /* centres the text */
     text-align: center;
+
+    /* limits the width of the section */
     max-width: 800px;
+
+    /* adds space above and below the section */
     margin: 20px auto 50px;
 }
 
+
+/* styles the introduction heading */
 .introduction h2 {
+    /* changes the heading size */
     font-size: 36px;
+
+    /* adds space below the heading */
     margin-bottom: 15px;
 }
 
+
+/* styles the introduction paragraph */
 .introduction p {
     font-size: 17px;
 }
 
-/* Messages */
-
+/* MESSAGES */
+/* styles the success message after an action */
 .success-message {
+    /* sets the background colour */
     background-color: #DCE8E5;
+
+    /* adds a border around the message */
     border: 1px solid #34483B;
+
+    /* rounds the corners */
     border-radius: 8px;
+
+    /* adds space inside the message */
     padding: 14px 20px;
+
+    /* centres the message and adds space below */
     margin: 0 auto 30px;
+
+    /* limits the message width */
     max-width: 700px;
+
+    /* centres the message text */
     text-align: center;
+
+    /* makes the message bold */
     font-weight: bold;
 }
 
+/* styles form validation error messages */
 .form-error {
+    /* sets a light red background */
     background-color: #F3DCDD;
+
+    /* sets the error text colour */
     color: #7D3038;
+
+    /* adds a red border */
     border: 1px solid #A94B55;
+
+    /* rounds the corners */
     border-radius: 6px;
+
+    /* adds space inside the message */
     padding: 12px;
+
+    /* adds space below the error */
     margin-bottom: 15px;
 }
 
-/* Search and filters */
 
+/* styles the section containing search and filter controls */
 .animal-controls {
+    /* sets the background colour */
     background-color: #DCE8E5;
+
+    /* adds a border */
     border: 1px solid #A9C9D8;
+
+    /* rounds the corners */
     border-radius: 12px;
+
+    /* adds space inside the section */
     padding: 25px;
+
+    /* centres the section and adds space below */
     margin: 0 auto 35px;
+
+    /* limits the section width */
     max-width: 1200px;
 }
 
+
+/* styles the heading inside the controls section */
 .animal-controls h3 {
     font-size: 22px;
     margin-bottom: 18px;
 }
 
+/* arranges the search input, filters and buttons */
 .animal-search-form {
+    /* uses CSS grid for the form layout */
     display: grid;
+
+    /* gives the search field more space than the filters */
     grid-template-columns: 2fr 1fr 1fr auto;
+
+    /* adds space between the form elements */
     gap: 15px;
+
+    /* aligns the controls at the bottom */
     align-items: end;
 }
 
+/* groups each search or filter label with its input */
 .search-field,
 .filter-field,
 .sort-field {
+    /* uses flexbox */
     display: flex;
+
+    /* places the label above the input */
     flex-direction: column;
+
+    /* adds a small gap between them */
     gap: 6px;
 }
 
+
+/* styles labels in the search form */
 .animal-search-form label {
     font-size: 14px;
     font-weight: bold;
 }
 
+/* styles search inputs and dropdowns */
 .animal-search-form input,
 .animal-search-form select {
+    /* uses the available width */
     width: 100%;
+
+    /* allows the fields to shrink inside the grid */
     min-width: 0;
+
+    /* adds space inside the fields */
     padding: 11px 12px;
+
+    /* adds a border */
     border: 1px solid #82977D;
+
+    /* rounds the corners */
     border-radius: 6px;
+
+    /* sets the input background */
     background-color: #F3F3EB;
+
+    /* sets the input text colour */
     color: #34483B;
+
+    /* uses the same font as the rest of the site */
     font-family: Arial, Helvetica, sans-serif;
+
+    /* sets the input text size */
     font-size: 14px;
 }
 
+/* styles inputs when the user selects them */
 .animal-search-form input:focus,
 .animal-search-form select:focus {
+    /* adds an outline to show which field is selected */
     outline: 2px solid #34483B;
+
+    /* adds space between the outline and field */
     outline-offset: 2px;
 }
 
+/* groups the search buttons and reset link */
 .search-actions {
     display: flex;
+
+    /* places the buttons vertically */
     flex-direction: column;
+
+    /* adds space between the buttons */
     gap: 8px;
+
+    /* centres the buttons */
     align-items: center;
 }
 
+/* styles the search button */
 .search-actions button {
     background-color: #34483B;
     color: #F3F3EB;
+
+    /* removes the default button border */
     border: none;
+
     border-radius: 6px;
     padding: 11px 20px;
     font-size: 14px;
     font-weight: bold;
 }
 
+
+/* styles the reset link */
 .search-actions a {
     color: #34483B;
     font-size: 13px;
     text-decoration: underline;
 }
 
+/* displays how many results were found */
 .result-count {
     font-size: 14px;
     margin-top: 18px;
 }
 
-/* Animal carousel */
-
+/* hides slides that are outside the visible area */
 .carousel-viewport {
     overflow: hidden;
 }
 
+/* arranges all carousel slides in a row */
 .carousel-track {
     display: flex;
+
+    /* makes movement between slides smoother */
     transition: transform 0.45s ease;
 }
 
+/* makes each slide use the full carousel width */
 .carousel-slide {
     flex: 0 0 100%;
     min-width: 100%;
 }
 
+/* arranges animal cards in a grid */
 .animal-grid {
     display: grid;
+
+    /* displays two animal cards per row */
     grid-template-columns: repeat(2, 1fr);
+
+    /* adds space between the cards */
     gap: 30px;
+
+    /* aligns cards at the top */
     align-items: start;
 }
 
-/* Animal cards */
-
+/* ANIMAL CARDS */
+/* controls the layout of each animal card */
 .animal-card {
     display: flex;
+
+    /* places the image and information side by side */
     flex-direction: row;
+
+    /* sets the card background */
     background-color: #DCE8E5;
+
+    /* adds a border around the card */
     border: 1px solid #A9C9D8;
+
+    /* rounds the card corners */
     border-radius: 14px;
+
+    /* hides anything that goes outside the card */
     overflow: hidden;
+
+    /* sets the minimum card height */
     min-height: 300px;
+
+    /* aligns the card at the start of its grid area */
     align-self: start;
 }
 
+/* controls the animal image area */
 .animal-image {
+    /* gives the image 45% of the card width */
     width: 45%;
+
+    /* prevents the image area becoming too narrow */
     min-width: 45%;
+
+    /* sets the image area height */
     height: 300px;
+
+    /* hides parts of images outside the container */
     overflow: hidden;
+
+    /* stops the image area from shrinking */
     flex-shrink: 0;
+
+    /* sets the background behind the image */
     background-color: #F3F3EB;
 }
 
+/* controls images inside animal cards */
 .animal-image img {
+    /* fills the image container horizontally */
     width: 100%;
+
+    /* fills the image container vertically */
     height: 300px;
+
+    /* crops images to fill the available space */
     object-fit: cover;
+
+    /* removes extra space below inline images */
     display: block;
 }
 
+/* changes the image fit for selected animal pictures */
 .animal-image img[src*="pompeii-worm"],
 .animal-image img[src*="antarctic-icefish"],
 .animal-image img[src*="saharan-silver-ant"],
 .animal-image img[src*="naked-mole-rat"],
 .animal-image img[src*="weddell-seal"],
 .animal-image img[src*="default.jpg"] {
+    /* shows the full image instead of cropping it */
     object-fit: contain;
+
+    /* adds space around the image */
     padding: 15px;
 }
 
+/* controls the information section of an animal card */
 .animal-information {
+    /* gives the information area 55% of the card width */
     width: 55%;
+
+    /* adds space around the information */
     padding: 22px;
+
     display: flex;
+
+    /* places the information vertically */
     flex-direction: column;
+
+    /* aligns the information to the left */
     align-items: flex-start;
 }
 
+/* styles the animal name */
 .animal-information h3 {
     font-size: 23px;
     margin-bottom: 3px;
 }
 
+/* styles the scientific name */
 .scientific-name {
     font-size: 14px;
     margin-bottom: 10px;
 }
 
+/* styles the animal type label */
 .animal-type {
+    /* allows the label to fit around its text */
     display: inline-block;
+
+    /* sets the label background */
     background-color: #A9C9D8;
+
+    /* adds space inside the label */
     padding: 4px 10px;
+
+    /* makes the label rounded */
     border-radius: 20px;
+
     font-size: 12px;
     margin-bottom: 12px;
 }
 
+/* styles the short animal description */
 .short-description {
     color: #000000;
     font-size: 14px;
     margin-bottom: 15px;
 }
 
+/* styles the button used to expand animal details */
 .expand-button {
     background-color: #34483B;
     color: #F3F3EB;
@@ -284,100 +511,174 @@ nav li:nth-child(2) a {
     padding: 10px 18px;
     font-size: 14px;
     font-weight: bold;
+
+    /* pushes the button towards the bottom of the card */
     margin-top: auto;
 }
 
+/* styles the extra animal information */
 .animal-details {
+    /* uses the full width of the information area */
     width: 100%;
+
+    /* adds space above the details */
     margin-top: 18px;
+
+    /* adds space inside the top of the section */
     padding-top: 15px;
+
+    /* separates the details from the short description */
     border-top: 1px solid #82977D;
 }
 
+/* styles paragraphs inside the extra details */
 .animal-details p {
     font-size: 14px;
     margin-bottom: 12px;
 }
 
+/* hides the extra details when the hidden attribute is used */
 .animal-details[hidden] {
     display: none;
 }
 
-/* Carousel navigation */
-
+/* arranges the carousel arrows and dots */
 .carousel-navigation {
     display: flex;
+
+    /* aligns the controls vertically */
     align-items: center;
+
+    /* centres the controls horizontally */
     justify-content: center;
+
+    /* adds space between the controls */
     gap: 18px;
+
+    /* centres the navigation below the carousel */
     margin: 35px auto 10px;
 }
 
+/* styles the previous and next arrows */
 .carousel-arrow {
+    /* removes the default button background */
     background: none;
+
+    /* removes the button border */
     border: none;
+
     color: #34483B;
     font-size: 22px;
     font-weight: bold;
     padding: 5px;
 }
 
+/* changes the appearance of disabled carousel arrows */
 .carousel-arrow:disabled {
+    /* makes the arrow look faded */
     opacity: 0.3;
+
+    /* shows that the arrow cannot be clicked */
     cursor: default;
 }
 
+
+/* arranges the carousel dot buttons */
 .carousel-dots {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
+/* styles each carousel dot */
 .carousel-dot {
+    /* sets the dot width */
     width: 12px;
+
+    /* sets the dot height */
     height: 12px;
+
+    /* makes the dot circular */
     border-radius: 50%;
+
+    /* adds a border around the dot */
     border: 2px solid #82977D;
+
+    /* keeps inactive dots transparent */
     background-color: transparent;
+
+    /* removes default button padding */
     padding: 0;
 }
 
+
+/* styles the currently selected carousel dot */
 .carousel-dot.active {
+    /* fills the active dot with green */
     background-color: #82977D;
 }
 
-/* Animal forms */
-
+/* ANIMAL FORMS */
+/* controls the layout of the create and edit forms */
 .animal-form {
     display: flex;
+
+    /* places labels and inputs vertically */
     flex-direction: column;
+
+    /* adds space between form elements */
     gap: 15px;
+
+    /* limits the width of the form */
     max-width: 600px;
+
+    /* centres the form on the page */
     margin: 30px auto;
 }
 
+/* styles labels inside the animal forms */
 .animal-form label {
     display: block;
     margin-bottom: 5px;
 }
 
+/* styles the text inputs and textareas */
 .animal-form input,
 .animal-form textarea {
+    /* makes fields use the full form width */
     width: 100%;
+
+    /* adds space inside the fields */
     padding: 10px;
+
+    /* adds a border */
     border: 1px solid #82977D;
+
+    /* rounds the field corners */
     border-radius: 5px;
+
+    /* sets the field background */
     background-color: #DCE8E5;
+
+    /* sets the text colour */
     color: #34483B;
+
+    /* uses the site's font */
     font-family: Arial, Helvetica, sans-serif;
+
     font-size: 15px;
 }
 
+/* controls the description and survival method textareas */
 .animal-form textarea {
+    /* sets the minimum height */
     min-height: 100px;
+
+    /* allows the user to resize vertically */
     resize: vertical;
 }
 
+/* styles the submit button on the forms */
 .animal-form button {
     background-color: #34483B;
     color: #F3F3EB;
@@ -386,42 +687,64 @@ nav li:nth-child(2) a {
     padding: 12px 20px;
     font-size: 15px;
     font-weight: bold;
+
+    /* adds space above the button */
     margin-top: 10px;
 }
 
-/* Empty search results */
-
+/* styles the message shown when no animals are found */
 .empty-state {
+    /* centres the text */
     text-align: center;
+
+    /* sets the background colour */
     background-color: #DCE8E5;
+
+    /* adds a border */
     border: 1px solid #A9C9D8;
+
+    /* rounds the corners */
     border-radius: 14px;
+
+    /* adds space inside the section */
     padding: 50px 20px;
+
+    /* limits the width */
     max-width: 700px;
+
+    /* centres the section */
     margin: 40px auto;
 }
 
+/* styles the empty results heading */
 .empty-state h3 {
     font-size: 25px;
     margin-bottom: 15px;
 }
 
+
+/* adds space below the empty results message */
 .empty-state p {
     margin-bottom: 25px;
 }
 
+/* styles the button shown when no results are found */
 .empty-state-button {
+    /* allows the link to have button-like spacing */
     display: inline-block;
+
     background-color: #34483B;
     color: #F3F3EB;
+
+    /* removes the link underline */
     text-decoration: none;
+
     padding: 12px 22px;
     border-radius: 6px;
     font-weight: bold;
 }
 
-/* 404 error page */
-
+/* controls the layout of the not found page */
 .error-page {
     text-align: center;
     max-width: 900px;
@@ -429,127 +752,179 @@ nav li:nth-child(2) a {
     padding: 20px;
 }
 
+
+/* styles the large 404 heading */
 .error-page h1 {
     font-size: 65px;
+
+    /* reduces extra space around the heading */
     line-height: 1.1;
+
     margin-bottom: 15px;
 }
 
+
+/* styles the smaller error heading */
 .error-page h2 {
     font-size: 27px;
     margin-bottom: 12px;
 }
 
+
+/* styles the error page description */
 .error-page p {
     font-size: 17px;
     margin-bottom: 25px;
 }
 
+
+/* styles the image on the 404 page */
 .error-image {
+    /* makes the image a block element */
     display: block;
+
+    /* uses the available width */
     width: 100%;
+
+    /* stops the image becoming too wide */
     max-width: 400px;
+
+    /* sets the image height */
     height: 250px;
+
+    /* crops the image to fit the space */
     object-fit: cover;
+
+    /* adds a border */
     border: 3px solid #A9C9D8;
+
+    /* rounds the image corners */
     border-radius: 18px;
+
+    /* centres the image and adds space below */
     margin: 0 auto 25px;
 }
 
+
+/* styles the button that returns to the homepage */
 .home-button {
     display: inline-block;
     background-color: #34483B;
     color: #F3F3EB;
+
+    /* removes the link underline */
     text-decoration: none;
+
     padding: 14px 28px;
     border-radius: 8px;
     font-size: 17px;
     font-weight: bold;
 }
 
-/* Mobile layout */
-
+/* applies these changes on screens 600px wide or smaller */
 @media (max-width: 600px) {
 
+    /* gives the main content more screen width */
     main {
         width: 94%;
+
+        /* reduces the vertical padding */
         padding: 25px 0;
     }
 
+    /* makes the introduction heading smaller */
     .introduction h2 {
         font-size: 28px;
     }
 
+    /* reduces padding in the search section */
     .animal-controls {
         padding: 18px;
     }
 
+    /* stacks the search controls vertically */
     .animal-search-form {
         grid-template-columns: 1fr;
     }
 
+    /* removes the grid column setting on mobile */
     .search-field {
         grid-column: auto;
     }
 
+    /* stretches the search buttons across the section */
     .search-actions {
         align-items: stretch;
     }
 
+    /* makes the search button use the full width */
     .search-actions button {
         width: 100%;
     }
 
+    /* places the animal image above the information */
     .animal-card {
         flex-direction: column;
     }
 
+    /* makes the animal image use the full card width */
     .animal-image {
         width: 100%;
         min-width: 100%;
         height: 230px;
     }
 
+    /* reduces the image height on mobile */
     .animal-image img {
         height: 230px;
     }
 
+    /* makes the information section use the full width */
     .animal-information {
         width: 100%;
         padding: 20px;
     }
 
+    /* reduces the animal name size */
     .animal-information h3 {
         font-size: 21px;
     }
 
+    /* reduces the space around carousel controls */
     .carousel-navigation {
         gap: 12px;
         margin-top: 25px;
     }
 
+    /* reduces the gap between carousel dots */
     .carousel-dots {
         gap: 9px;
     }
 
+    /* makes the form use the full available width */
     .animal-form {
         width: 100%;
     }
 
+    /* reduces the 404 heading size */
     .error-page h1 {
         font-size: 48px;
     }
 
+    /* reduces the second error heading size */
     .error-page h2 {
         font-size: 21px;
     }
 
+    /* reduces the error description size */
     .error-page p {
         font-size: 16px;
     }
 
+    /* makes the error image smaller */
     .error-image {
         max-width: 320px;
         height: 210px;
     }
+
 }

@@ -1,34 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<!-- includes the shared head section and sets the page title -->
 <%- include("partials/head", { title: title }) %>
-
     <body>
-
+        <!-- includes the website navigation -->
         <%- include("partials/nav") %>
-
+            <!-- contains the main page content -->
             <main>
-
+                <!-- section containing the 404 error message -->
                 <section class="error-page">
-
+                    <!-- displays the error code -->
                     <h1>ERROR 404</h1>
 
+                    <!-- explains that the requested page could not be found -->
                     <h2>We couldn't find the page you're looking for.</h2>
 
+                    <!-- gives a reason why the page may not exist -->
                     <p>
                         The page might have been moved, deleted or never existed.
                     </p>
 
+                    <!-- displays an image on the error page -->
                     <img src="/images/error.jpg" alt="A confused-looking animal" class="error-image">
 
+                    <!-- link that takes the visitor back to the homepage -->
                     <a href="/" class="home-button">
                         Return to Home
                     </a>
-
                 </section>
-
             </main>
-
+            <!-- includes the shared website footer -->
             <%- include("partials/footer") %>
 
     </body>
