@@ -7,114 +7,82 @@
     <body>
         <!-- includes the website navigation -->
         <%- include("partials/nav") %>
-            <!-- contains the main page content -->
             <main>
                 <!-- introduction section at the top of the page -->
                 <section class="introduction">
-                    <!-- heading for the create animal page -->
                     <h2>Add a New Animal</h2>
-
-                    <!-- explains what the form is used for -->
                     <p>Add a new animal to the Extreme Survivors archive.</p>
                 </section>
 
                 <!-- section containing the animal form -->
                 <section class="animal-form">
-                    <!-- checks whether an error message has been passed to the page -->
+
+                    <!-- displays a validation error if one exists -->
                     <% if (typeof errorMessage !=="undefined" && errorMessage) { %>
-                        <!-- displays the validation error to the visitor -->
                         <p class="form-error" role="alert">
                             <%= errorMessage %>
                         </p>
-                        <!-- ends the error message condition -->
                         <% } %>
 
                             <!-- sends the form information to the create route using POST -->
                             <form action="/create" method="POST">
-                                <!-- label for the animal name input -->
-                                <label for="name">Animal Name</label>
 
-                                <!-- allows letters, combining marks, spaces, apostrophes and hyphens -->
+                                <!-- collects the animal's common name -->
+                                <label for="name">Animal Name</label>
                                 <input type="text" id="name" name="name"
                                     value="<%= (typeof animal !== 'undefined' && animal.name) ? animal.name : '' %>"
-                                    pattern="\p{L}[\p{L}\p{M} '-]*">
+                                    pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
+                                    maxlength="80" required>
 
-                                    <!-- explains which characters are allowed -->
-                                    title="Please use letters, spaces, apostrophes or hyphens."
+                                <!-- collects the animal's scientific name -->
+                                <label for="scientificName">Scientific Name</label>
+                                <input type="text" id="scientificName" name="scientificName"
+                                    value="<%= (typeof animal !== 'undefined' && animal.scientificName) ? animal.scientificName : '' %>"
+                                    pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
+                                    maxlength="120" required>
 
-                                    <!-- sets the minimum and maximum name length -->
-                                    minlength="2"
-                                    maxlength="80"
+                                <!-- collects the animal's category -->
+                                <label for="animalType">Animal Type</label>
+                                <input type="text" id="animalType" name="animalType"
+                                    value="<%= (typeof animal !== 'undefined' && animal.animalType) ? animal.animalType : '' %>"
+                                    pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
+                                    maxlength="50" required>
 
-                                    <!-- makes this field compulsory -->
-                                    required>
+                                <!-- collects information about where the animal lives -->
+                                <label for="habitat">Habitat</label>
+                                <input type="text" id="habitat" name="habitat"
+                                    value="<%= (typeof animal !== 'undefined' && animal.habitat) ? animal.habitat : '' %>"
+                                    pattern="\p{L}[\p{L}\p{M} '-]*"
+                                    title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
+                                    maxlength="100" required>
 
-                                    <!-- label for the scientific name input -->
-                                    <label for="scientificName">Scientific Name</label>
+                                <!-- collects information about how the animal survives -->
+                                <label for="survivalMethod">Survival Method</label>
+                                <textarea id="survivalMethod" name="survivalMethod" minlength="10" maxlength="1000"
+                                    required><%= (typeof animal !== 'undefined' && animal.survivalMethod) ? animal.survivalMethod : '' %></textarea>
 
-                                    <!-- collects the animal's scientific name -->
-                                    <input type="text" id="scientificName" name="scientificName"
-                                        value="<%= (typeof animal !== 'undefined' && animal.scientificName) ? animal.scientificName : '' %>"
-                                        pattern="\p{L}[\p{L}\p{M} '-]*"
-                                        title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
-                                        maxlength="120" required>
+                                <!-- collects a longer description of the animal -->
+                                <label for="description">Description</label>
+                                <textarea id="description" name="description" minlength="10" maxlength="1500"
+                                    required><%= (typeof animal !== 'undefined' && animal.description) ? animal.description : '' %></textarea>
 
-                                    <!-- label for the animal type input -->
-                                    <label for="animalType">Animal Type</label>
+                                <!-- collects either an online image URL or a local image path -->
+                                <label for="image">Image URL or Image Path</label>
+                                <input type="text" id="image" name="image"
+                                    value="<%= (typeof animal !== 'undefined' && animal.image) ? animal.image : '' %>"
+                                    maxlength="500" pattern="(https?://.+|/images/[^/\\]+)"
+                                    title="Enter an image URL or a local path such as /images/animal.jpg." required>
 
-                                    <!-- collects the animal's category -->
-                                    <input type="text" id="animalType" name="animalType"
-                                        value="<%= (typeof animal !== 'undefined' && animal.animalType) ? animal.animalType : '' %>"
-                                        pattern="\p{L}[\p{L}\p{M} '-]*"
-                                        title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
-                                        maxlength="50" required>
+                                <!-- submits the form to the server -->
+                                <button type="submit">Add Animal</button>
 
-                                    <!-- label for the habitat input -->
-                                    <label for="habitat">Habitat</label>
-
-                                    <!-- collects information about where the animal lives -->
-                                    <input type="text" id="habitat" name="habitat"
-                                        value="<%= (typeof animal !== 'undefined' && animal.habitat) ? animal.habitat : '' %>"
-                                        pattern="\p{L}[\p{L}\p{M} '-]*"
-                                        title="Please use letters, spaces, apostrophes or hyphens." minlength="2"
-                                        maxlength="100" required>
-
-                                    <!-- label for the survival method textarea -->
-                                    <label for="survivalMethod">Survival Method</label>
-
-                                    <!-- collects information about how the animal survives -->
-                                    <textarea id="survivalMethod" name="survivalMethod" minlength="10" maxlength="1000"
-                                        required><%= (typeof animal !== 'undefined' && animal.survivalMethod) ? animal.survivalMethod : '' %></textarea>
-
-                                    <!-- label for the animal description textarea -->
-                                    <label for="description">Description</label>
-
-                                    <!-- collects a longer description of the animal -->
-                                    <textarea id="description" name="description" minlength="10" maxlength="1500"
-                                        required><%= (typeof animal !== 'undefined' && animal.description) ? animal.description : '' %></textarea>
-
-                                    <!-- label for the image input -->
-                                    <label for="image">Image URL or Image Path</label>
-
-                                    <!-- collects either an online image URL or a local image path -->
-                                    <input type="text" id="image" name="image"
-                                        value="<%= (typeof animal !== 'undefined' && animal.image) ? animal.image : '' %>"
-                                        maxlength="500">
-
-                                    <!-- accepts an HTTP/HTTPS URL or a local image path -->
-                                    pattern="(https?://.+|/images/[^/\\]+)"
-
-                                    <!-- gives an example of a valid image path -->
-                                    title="Enter an image URL or a local path such as /images/animal.jpg."
-
-                                    <!-- makes the image field compulsory -->
-                                    required>
-
-                                    <!-- submits the form to the server -->
-                                    <button type="submit">Add Animal</button>
                             </form>
                 </section>
             </main>
+
             <!-- includes the shared website footer -->
             <%- include("partials/footer") %>
     </body>
